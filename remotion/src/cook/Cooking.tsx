@@ -20,8 +20,8 @@ const SERIF = "'Noto Serif SC', serif";
 const LATIN = "'Inter Display', sans-serif";
 
 const INGREDIENTS = [
-  ["辣椒", "là jiāo", "Cili"], ["黄姜", "huáng jiāng", "Kunyit"], ["红葱头", "hóng cōng tóu", "Bawang merah"], ["马铃薯", "mǎ líng shǔ", "Kentang"], ["亚参片", "yà shēn piàn", "Asam keping"],
-  ["香茅", "xiāng máo", "Serai"], ["黄姜叶", "huáng jiāng yè", "Daun kunyit"], ["鸡精块", "jī jīng kuài", "Kiub pati ayam"], ["椰浆", "yē jiāng", "Santan"], ["鸡肉", "jī ròu", "Ayam"],
+  ["辣椒", "là jiāo", "Chili"], ["黄姜", "huáng jiāng", "Turmeric"], ["红葱头", "hóng cōng tóu", "Shallot"], ["马铃薯", "mǎ líng shǔ", "Potato"], ["亚参片", "yà shēn piàn", "Dried garcinia slices"],
+  ["香茅", "xiāng máo", "Lemongrass"], ["黄姜叶", "huáng jiāng yè", "Turmeric leaf"], ["鸡精块", "jī jīng kuài", "Chicken stock cube"], ["椰浆", "yē jiāng", "Coconut milk"], ["鸡肉", "jī ròu", "Chicken"],
 ];
 const SHOW_AT = [0.3, 4.1, 6.1, 8.4, 10.2, 12.1, 13.9, 16.2, 18.2, 20.0];
 const STATIC_TEXT = "黄姜椰浆鸡马来西亚美食华语讲师学生关于这道菜材料第一二三四步准备香料打酱煮鸡肉加入椰浆完成谢谢观看再见参考资料名字香浓黄色配白饭又辣非常好吃步骤用心煮出家的味道" + INGREDIENTS.map((x) => x[0]).join("");
@@ -106,9 +106,9 @@ const Intro: React.FC = () => {
       </div>
       <div style={{ position: "absolute", left: 100, width: 880, top: 1300, height: 3, background: K.ink, opacity: 0.15, transformOrigin: "50% 50%", transform: `scaleX(${sp(f, 2.2)})` }} />
       <Rise at={2.4} style={{ position: "absolute", left: 0, width: 1080, top: 1330, textAlign: "center" }}>
-        <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 28, color: K.muted, letterSpacing: "0.12em" }}>学生 · PELAJAR</div>
+        <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 28, color: K.muted, letterSpacing: "0.12em" }}>学生 · STUDENT</div>
         <div style={{ fontFamily: LATIN, fontWeight: 800, fontSize: 44, color: K.ink, marginTop: 6, letterSpacing: "0.02em" }}>HARITH IRFAN BIN RIDZUAN</div>
-        <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 28, color: K.muted, letterSpacing: "0.12em", marginTop: 24 }}>讲师 · PENSYARAH</div>
+        <div style={{ fontFamily: SANS, fontWeight: 500, fontSize: 28, color: K.muted, letterSpacing: "0.12em", marginTop: 24 }}>讲师 · LECTURER</div>
         <div style={{ fontFamily: LATIN, fontWeight: 700, fontSize: 40, color: K.ink, marginTop: 6 }}>Madam Chong Choy Lin</div>
       </Rise>
     </AbsoluteFill>
@@ -150,7 +150,7 @@ const Ingredients: React.FC = () => {
     <AbsoluteFill>
       <Paper tint={K.cream2} />
       <div style={{ position: "absolute", left: 80, top: 150 }}>
-        <Rise at={0.05}><Pill bg={K.leaf} size={30}>材料 · Bahan-bahan</Pill></Rise>
+        <Rise at={0.05}><Pill bg={K.leaf} size={30}>材料 · Ingredients</Pill></Rise>
         <Rise at={0.2}><div style={{ fontFamily: SERIF, fontWeight: 900, fontSize: 96, color: K.ink, marginTop: 16 }}>我们需要…</div></Rise>
       </div>
       {INGREDIENTS.map(([zh, py, ms], i) => {

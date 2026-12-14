@@ -38,7 +38,7 @@
    "dur": 3.2,
    "n": 1,
    "title": "准备香料",
-   "sub": "Sediakan rempah",
+   "sub": "Prepare the spices",
    "min": 3.2
   },
   {
@@ -66,7 +66,7 @@
    "dur": 3.2,
    "n": 2,
    "title": "打香料酱",
-   "sub": "Kisar pes rempah",
+   "sub": "Blend the spice paste",
    "min": 3.2
   },
   {
@@ -85,7 +85,7 @@
    "dur": 3.2,
    "n": 3,
    "title": "煮鸡肉",
-   "sub": "Masak ayam",
+   "sub": "Cook the chicken",
    "min": 3.2
   },
   {
@@ -131,7 +131,7 @@
    "dur": 3.2,
    "n": 4,
    "title": "加入椰浆",
-   "sub": "Masukkan santan",
+   "sub": "Add the coconut milk",
    "min": 3.2
   },
   {
