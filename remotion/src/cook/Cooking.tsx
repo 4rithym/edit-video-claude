@@ -91,7 +91,7 @@ const Intro: React.FC = () => {
       </div>
       <div style={{ position: "absolute", left: 210, top: 250, width: 660, height: 660, borderRadius: "50%", overflow: "hidden", border: `14px solid ${K.white}`, boxShadow: "0 40px 90px rgba(120,70,0,0.35)",
         transform: `scale(${disc}) rotate(${(1 - disc) * -40 + t * 2}deg)` }}>
-        <Img src={staticFile("cook/dish.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.1 + t * 0.01})` }} />
+        <Img src={staticFile("cook/dish.jpg")} style={{ width: "100%", height: "100%", objectFit: "cover", transform: `scale(${1.0 + t * 0.006})` }} />
       </div>
       <div style={{ position: "absolute", left: 760, top: 270, transform: `rotate(12deg) scale(${sp(f, 1.2, 10)})` }}>
         <div style={{ width: 210, height: 210, borderRadius: "50%", background: K.chili, color: K.white, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", fontFamily: SANS, fontWeight: 900, fontSize: 40, lineHeight: 1.15, boxShadow: "0 20px 40px rgba(201,48,44,0.4)" }}>
