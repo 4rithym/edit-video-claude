@@ -1,3 +1,4 @@
 node_modules/
 out/
 *.tmp.mjs
+public/cook/footage.mp4

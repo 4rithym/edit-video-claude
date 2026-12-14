@@ -1,0 +1,613 @@
+{
+ "total": 325.4,
+ "blocks": [
+  {
+   "id": "intro",
+   "type": "card",
+   "start": 0.0,
+   "dur": 13,
+   "min": 13
+  },
+  {
+   "id": "about",
+   "type": "card",
+   "start": 13.0,
+   "dur": 22,
+   "min": 22
+  },
+  {
+   "id": "ingredients",
+   "type": "card",
+   "start": 35.0,
+   "dur": 9,
+   "min": 9
+  },
+  {
+   "id": "show",
+   "type": "clip",
+   "start": 44.0,
+   "dur": 21.6,
+   "in": 0.0,
+   "out": 21.6,
+   "label": null
+  },
+  {
+   "id": "step1",
+   "type": "step",
+   "start": 65.6,
+   "dur": 3.2,
+   "n": 1,
+   "title": "准备香料",
+   "sub": "Sediakan rempah",
+   "min": 3.2
+  },
+  {
+   "id": "prep",
+   "type": "clip",
+   "start": 68.8,
+   "dur": 75.9,
+   "in": 21.6,
+   "out": 97.5,
+   "label": "第一步 · 准备香料"
+  },
+  {
+   "id": "onion",
+   "type": "clip",
+   "start": 144.7,
+   "dur": 21.9,
+   "in": 211.9,
+   "out": 233.8,
+   "label": "第一步 · 准备香料"
+  },
+  {
+   "id": "step2",
+   "type": "step",
+   "start": 166.6,
+   "dur": 3.2,
+   "n": 2,
+   "title": "打香料酱",
+   "sub": "Kisar pes rempah",
+   "min": 3.2
+  },
+  {
+   "id": "blend",
+   "type": "clip",
+   "start": 169.8,
+   "dur": 15.3,
+   "in": 233.8,
+   "out": 249.1,
+   "label": "第二步 · 打香料酱"
+  },
+  {
+   "id": "step3",
+   "type": "step",
+   "start": 185.1,
+   "dur": 3.2,
+   "n": 3,
+   "title": "煮鸡肉",
+   "sub": "Masak ayam",
+   "min": 3.2
+  },
+  {
+   "id": "pot",
+   "type": "clip",
+   "start": 188.3,
+   "dur": 21.4,
+   "in": 249.1,
+   "out": 270.5,
+   "label": "第三步 · 煮鸡肉"
+  },
+  {
+   "id": "cube",
+   "type": "clip",
+   "start": 209.7,
+   "dur": 9.3,
+   "in": 270.5,
+   "out": 279.8,
+   "label": "第三步 · 煮鸡肉"
+  },
+  {
+   "id": "water",
+   "type": "clip",
+   "start": 219.0,
+   "dur": 20.2,
+   "in": 279.8,
+   "out": 300.0,
+   "label": "第三步 · 煮鸡肉"
+  },
+  {
+   "id": "leaf",
+   "type": "clip",
+   "start": 239.2,
+   "dur": 20.0,
+   "in": 300.0,
+   "out": 320.0,
+   "label": "第三步 · 煮鸡肉"
+  },
+  {
+   "id": "step4",
+   "type": "step",
+   "start": 259.2,
+   "dur": 3.2,
+   "n": 4,
+   "title": "加入椰浆",
+   "sub": "Masukkan santan",
+   "min": 3.2
+  },
+  {
+   "id": "coconut",
+   "type": "clip",
+   "start": 262.4,
+   "dur": 20.0,
+   "in": 320.0,
+   "out": 340.0,
+   "label": "第四步 · 加入椰浆"
+  },
+  {
+   "id": "simmer",
+   "type": "clip",
+   "start": 282.4,
+   "dur": 16.1,
+   "in": 340.0,
+   "out": 356.1,
+   "label": "第四步 · 加入椰浆"
+  },
+  {
+   "id": "final",
+   "type": "final",
+   "start": 298.5,
+   "dur": 10.9,
+   "in": 356.1,
+   "out": 363.0,
+   "hold": 4.0
+  },
+  {
+   "id": "thanks",
+   "type": "card",
+   "start": 309.4,
+   "dur": 7,
+   "min": 7
+  },
+  {
+   "id": "cited",
+   "type": "card",
+   "start": 316.4,
+   "dur": 9,
+   "min": 9
+  }
+ ],
+ "lines": [
+  {
+   "block": "intro",
+   "t": 1.6,
+   "d": 2.227,
+   "text": "大家好！我叫哈里斯。",
+   "pinyin": "dà jiā hǎo！ wǒ jiào hā lǐ sī。",
+   "malay": "Hai semua! Nama saya Harith.",
+   "wav": "01.wav"
+  },
+  {
+   "block": "intro",
+   "t": 4.177,
+   "d": 4.182,
+   "text": "今天我要教大家做一道马来西亚菜：黄姜椰浆鸡。",
+   "pinyin": "jīn tiān wǒ yào jiào dà jiā zuò yī dào mǎ lái xī yà cài： huáng jiāng yē jiāng jī。",
+   "malay": "Hari ini saya nak ajar semua masak satu hidangan Malaysia: Ayam Masak Lemak.",
+   "wav": "02.wav"
+  },
+  {
+   "block": "about",
+   "t": 13.6,
+   "d": 3.477,
+   "text": "黄姜椰浆鸡，马来语叫 Ayam Masak Lemak。",
+   "pinyin": "huáng jiāng yē jiāng jī， mǎ lái yǔ jiào  Ayam Masak Lemak。",
+   "malay": "Hidangan ini dalam bahasa Melayu dipanggil Ayam Masak Lemak.",
+   "wav": "03.wav"
+  },
+  {
+   "block": "about",
+   "t": 17.427,
+   "d": 3.648,
+   "text": "“Lemak”的意思是用椰浆煮，所以味道很香浓。",
+   "pinyin": "“Lemak” de yì si shì yòng yē jiāng zhǔ， suǒ yǐ wèi dào hěn xiāng nóng。",
+   "malay": "“Lemak” bermaksud dimasak dengan santan, jadi rasanya lemak berkrim.",
+   "wav": "04.wav"
+  },
+  {
+   "block": "about",
+   "t": 21.426,
+   "d": 2.865,
+   "text": "黄姜让这道菜变成漂亮的黄色。",
+   "pinyin": "huáng jiāng ràng zhè dào cài biàn chéng piào liàng de huáng sè。",
+   "malay": "Kunyit menjadikan hidangan ini berwarna kuning cantik.",
+   "wav": "05.wav"
+  },
+  {
+   "block": "about",
+   "t": 24.641,
+   "d": 2.626,
+   "text": "马来西亚人常常和白饭一起吃。",
+   "pinyin": "mǎ lái xī yà rén cháng cháng hé bái fàn yì qǐ chī。",
+   "malay": "Rakyat Malaysia selalu makan bersama nasi putih.",
+   "wav": "06.wav"
+  },
+  {
+   "block": "ingredients",
+   "t": 35.5,
+   "d": 1.112,
+   "text": "我们需要这些材料。",
+   "pinyin": "wǒ men xū yào zhè xiē cái liào。",
+   "malay": "Kita perlukan bahan-bahan ini.",
+   "wav": "07.wav"
+  },
+  {
+   "block": "show",
+   "t": 44.3,
+   "d": 0.546,
+   "text": "辣椒，",
+   "pinyin": "là jiāo，",
+   "malay": "Cili,",
+   "wav": "08.wav"
+  },
+  {
+   "block": "show",
+   "t": 48.1,
+   "d": 0.486,
+   "text": "黄姜，",
+   "pinyin": "huáng jiāng，",
+   "malay": "kunyit,",
+   "wav": "09.wav"
+  },
+  {
+   "block": "show",
+   "t": 50.1,
+   "d": 0.817,
+   "text": "红葱头，",
+   "pinyin": "hóng cōng tóu，",
+   "malay": "bawang merah,",
+   "wav": "10.wav"
+  },
+  {
+   "block": "show",
+   "t": 52.4,
+   "d": 0.682,
+   "text": "马铃薯，",
+   "pinyin": "mǎ líng shǔ，",
+   "malay": "kentang,",
+   "wav": "11.wav"
+  },
+  {
+   "block": "show",
+   "t": 54.2,
+   "d": 0.642,
+   "text": "亚参片，",
+   "pinyin": "yà cān piàn，",
+   "malay": "asam keping,",
+   "wav": "12.wav"
+  },
+  {
+   "block": "show",
+   "t": 56.1,
+   "d": 0.648,
+   "text": "香茅，",
+   "pinyin": "xiāng máo，",
+   "malay": "serai,",
+   "wav": "13.wav"
+  },
+  {
+   "block": "show",
+   "t": 57.9,
+   "d": 0.572,
+   "text": "黄姜叶，",
+   "pinyin": "huáng jiāng yè，",
+   "malay": "daun kunyit,",
+   "wav": "14.wav"
+  },
+  {
+   "block": "show",
+   "t": 60.2,
+   "d": 0.588,
+   "text": "鸡精块，",
+   "pinyin": "jī jīng kuài，",
+   "malay": "kiub pati ayam,",
+   "wav": "15.wav"
+  },
+  {
+   "block": "show",
+   "t": 62.2,
+   "d": 0.501,
+   "text": "椰浆，",
+   "pinyin": "yē jiāng，",
+   "malay": "santan,",
+   "wav": "16.wav"
+  },
+  {
+   "block": "show",
+   "t": 64.0,
+   "d": 0.69,
+   "text": "还有鸡肉。",
+   "pinyin": "hái yǒu jī ròu。",
+   "malay": "dan ayam.",
+   "wav": "17.wav"
+  },
+  {
+   "block": "step1",
+   "t": 65.9,
+   "d": 1.597,
+   "text": "第一步：准备香料。",
+   "pinyin": "dì yī bù： zhǔn bèi xiāng liào。",
+   "malay": "Langkah pertama: sediakan rempah.",
+   "wav": "18.wav"
+  },
+  {
+   "block": "prep",
+   "t": 72.8,
+   "d": 1.581,
+   "text": "先把辣椒切成小段。",
+   "pinyin": "xiān bǎ là jiāo qiè chéng xiǎo duàn。",
+   "malay": "Mula-mula, potong cili kepada bahagian kecil.",
+   "wav": "19.wav"
+  },
+  {
+   "block": "prep",
+   "t": 86.8,
+   "d": 1.337,
+   "text": "然后把黄姜去皮。",
+   "pinyin": "rán hòu bǎ huáng jiāng qù pí。",
+   "malay": "Kemudian, kupas kulit kunyit.",
+   "wav": "20.wav"
+  },
+  {
+   "block": "prep",
+   "t": 99.8,
+   "d": 3.709,
+   "text": "黄姜的颜色很黄，会让菜变成漂亮的黄色。",
+   "pinyin": "huáng jiāng de yán sè hěn huáng， huì ràng cài biàn chéng piào liàng de huáng sè。",
+   "malay": "Kunyit sangat kuning, ia menjadikan masakan berwarna kuning cantik.",
+   "wav": "21.wav"
+  },
+  {
+   "block": "prep",
+   "t": 115.8,
+   "d": 1.436,
+   "text": "把黄姜切成薄片。",
+   "pinyin": "bǎ huáng jiāng qiè chéng báo piàn。",
+   "malay": "Hiris kunyit nipis-nipis.",
+   "wav": "22.wav"
+  },
+  {
+   "block": "prep",
+   "t": 127.8,
+   "d": 1.608,
+   "text": "切菜的时候要小心哦。",
+   "pinyin": "qiè cài de shí hòu yào xiǎo xīn ó。",
+   "malay": "Hati-hati semasa memotong.",
+   "wav": "23.wav"
+  },
+  {
+   "block": "prep",
+   "t": 137.8,
+   "d": 2.16,
+   "text": "切好的材料都放进碗里。",
+   "pinyin": "qiè hǎo de cái liào dōu fàng jìn wǎn lǐ。",
+   "malay": "Masukkan semua bahan yang dipotong ke dalam mangkuk.",
+   "wav": "24.wav"
+  },
+  {
+   "block": "onion",
+   "t": 145.7,
+   "d": 3.475,
+   "text": "接下来，把红葱头去皮，切成小块。",
+   "pinyin": "jiē xià lái， bǎ hóng cōng tóu qù pí， qiè chéng xiǎo kuài。",
+   "malay": "Seterusnya, kupas bawang merah dan potong kecil.",
+   "wav": "25.wav"
+  },
+  {
+   "block": "onion",
+   "t": 155.7,
+   "d": 2.522,
+   "text": "红葱头会让香料酱更香。",
+   "pinyin": "hóng cōng tóu huì ràng xiāng liào jiàng gèng xiāng。",
+   "malay": "Bawang merah menjadikan pes rempah lebih wangi.",
+   "wav": "26.wav"
+  },
+  {
+   "block": "step2",
+   "t": 166.9,
+   "d": 1.657,
+   "text": "第二步：打香料酱。",
+   "pinyin": "dì èr bù： dǎ xiāng liào jiàng。",
+   "malay": "Langkah kedua: kisar pes rempah.",
+   "wav": "27.wav"
+  },
+  {
+   "block": "blend",
+   "t": 170.3,
+   "d": 3.923,
+   "text": "把辣椒、黄姜和红葱头放进搅拌机。",
+   "pinyin": "bǎ là jiāo、 huáng jiāng hé hóng cōng tóu fàng jìn jiǎo bàn jī。",
+   "malay": "Masukkan cili, kunyit dan bawang merah ke dalam pengisar.",
+   "wav": "28.wav"
+  },
+  {
+   "block": "blend",
+   "t": 177.8,
+   "d": 1.61,
+   "text": "打成细细的香料酱。",
+   "pinyin": "dǎ chéng xì xì de xiāng liào jiàng。",
+   "malay": "Kisar sehingga menjadi pes rempah yang halus.",
+   "wav": "29.wav"
+  },
+  {
+   "block": "step3",
+   "t": 185.4,
+   "d": 1.678,
+   "text": "第三步：煮鸡肉。",
+   "pinyin": "dì sān bù： zhǔ jī ròu。",
+   "malay": "Langkah ketiga: masak ayam.",
+   "wav": "30.wav"
+  },
+  {
+   "block": "pot",
+   "t": 189.3,
+   "d": 1.269,
+   "text": "先把鸡肉放进锅里。",
+   "pinyin": "xiān bǎ jī ròu fàng jìn guō lǐ。",
+   "malay": "Mula-mula, masukkan ayam ke dalam periuk.",
+   "wav": "31.wav"
+  },
+  {
+   "block": "pot",
+   "t": 195.8,
+   "d": 1.127,
+   "text": "再倒入香料酱。",
+   "pinyin": "zài dào rù xiāng liào jiàng。",
+   "malay": "Kemudian, tuang pes rempah.",
+   "wav": "32.wav"
+  },
+  {
+   "block": "pot",
+   "t": 201.3,
+   "d": 2.841,
+   "text": "搅拌均匀，让鸡肉都沾上香料。",
+   "pinyin": "jiǎo bàn jūn yún， ràng jī ròu dōu zhān shàng xiāng liào。",
+   "malay": "Kacau rata supaya ayam disaluti rempah.",
+   "wav": "33.wav"
+  },
+  {
+   "block": "cube",
+   "t": 210.2,
+   "d": 2.405,
+   "text": "加一块鸡精块，味道会更好。",
+   "pinyin": "jiā yī kuài jī jīng kuài， wèi dào huì gèng hǎo。",
+   "malay": "Tambah satu kiub pati ayam, rasanya akan lebih sedap.",
+   "wav": "34.wav"
+  },
+  {
+   "block": "water",
+   "t": 220.0,
+   "d": 0.937,
+   "text": "然后加一点水，",
+   "pinyin": "rán hòu jiā yì diǎn shuǐ，",
+   "malay": "Kemudian, tambah sedikit air,",
+   "wav": "35.wav"
+  },
+  {
+   "block": "water",
+   "t": 224.0,
+   "d": 0.922,
+   "text": "放入马铃薯。",
+   "pinyin": "fàng rù mǎ líng shǔ。",
+   "malay": "masukkan kentang.",
+   "wav": "36.wav"
+  },
+  {
+   "block": "water",
+   "t": 230.0,
+   "d": 1.498,
+   "text": "用中火煮一煮。",
+   "pinyin": "yòng zhōng huǒ zhǔ yī zhǔ。",
+   "malay": "Masak dengan api sederhana.",
+   "wav": "37.wav"
+  },
+  {
+   "block": "leaf",
+   "t": 242.2,
+   "d": 2.122,
+   "text": "现在放入黄姜叶和亚参片。",
+   "pinyin": "xiàn zài fàng rù huáng jiāng yè hé yà cān piàn。",
+   "malay": "Sekarang, masukkan daun kunyit dan asam keping.",
+   "wav": "38.wav"
+  },
+  {
+   "block": "leaf",
+   "t": 250.2,
+   "d": 2.793,
+   "text": "亚参片有一点酸，汤会更开胃。",
+   "pinyin": "yà cān piàn yǒu yì diǎn suān， tāng huì gèng kāi wèi。",
+   "malay": "Asam keping sedikit masam, kuahnya lebih membuka selera.",
+   "wav": "39.wav"
+  },
+  {
+   "block": "step4",
+   "t": 259.5,
+   "d": 1.861,
+   "text": "第四步：加入椰浆。",
+   "pinyin": "dì sì bù： jiā rù yē jiāng。",
+   "malay": "Langkah keempat: masukkan santan.",
+   "wav": "40.wav"
+  },
+  {
+   "block": "coconut",
+   "t": 263.4,
+   "d": 1.998,
+   "text": "倒入椰浆，慢慢搅拌。",
+   "pinyin": "dào rù yē jiāng， màn màn jiǎo bàn。",
+   "malay": "Tuang santan dan kacau perlahan-lahan.",
+   "wav": "41.wav"
+  },
+  {
+   "block": "coconut",
+   "t": 271.4,
+   "d": 2.889,
+   "text": "汤变成了漂亮的黄色，好香啊！",
+   "pinyin": "tāng biàn chéng le piào liàng de huáng sè， hǎo xiāng a！",
+   "malay": "Kuahnya jadi kuning cantik, wanginya!",
+   "wav": "42.wav"
+  },
+  {
+   "block": "simmer",
+   "t": 283.4,
+   "d": 2.163,
+   "text": "盖上锅盖，再煮十分钟。",
+   "pinyin": "gài shàng guō gài， zài zhǔ shí fēn zhōng。",
+   "malay": "Tutup periuk dan masak lagi sepuluh minit.",
+   "wav": "43.wav"
+  },
+  {
+   "block": "simmer",
+   "t": 291.4,
+   "d": 2.072,
+   "text": "鸡肉熟了，就可以盛出来了。",
+   "pinyin": "jī ròu shú le， jiù kě yǐ shèng chū lái le。",
+   "malay": "Bila ayam dah masak, boleh dihidangkan.",
+   "wav": "44.wav"
+  },
+  {
+   "block": "final",
+   "t": 299.1,
+   "d": 1.554,
+   "text": "黄姜椰浆鸡做好了！",
+   "pinyin": "huáng jiāng yē jiāng jī zuò hǎo le！",
+   "malay": "Ayam Masak Lemak dah siap!",
+   "wav": "45.wav"
+  },
+  {
+   "block": "final",
+   "t": 301.004,
+   "d": 2.211,
+   "text": "又香又辣，非常好吃！",
+   "pinyin": "yòu xiāng yòu là， fēi cháng hǎo chī！",
+   "malay": "Wangi dan pedas, sangat sedap!",
+   "wav": "46.wav"
+  },
+  {
+   "block": "thanks",
+   "t": 310.2,
+   "d": 0.906,
+   "text": "谢谢大家观看！",
+   "pinyin": "xiè xiè dà jiā guān kàn！",
+   "malay": "Terima kasih kerana menonton!",
+   "wav": "47.wav"
+  },
+  {
+   "block": "thanks",
+   "t": 311.456,
+   "d": 0.44,
+   "text": "再见！",
+   "pinyin": "zài jiàn！",
+   "malay": "Jumpa lagi!",
+   "wav": "48.wav"
+  }
+ ]
+}
