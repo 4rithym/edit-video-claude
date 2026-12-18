@@ -10,6 +10,7 @@ import { V4Terminal } from "./v6/V4Terminal";
 import { V5Soft } from "./v6/V5Soft";
 import { loadFonts } from "./theme";
 import { Cooking, COOK_TOTAL } from "./cook/Cooking";
+import { ProductPromo, JERSEY_09, PROMO_BEATS } from "./tiktok/ProductPromo";
 
 loadFonts();
 
@@ -21,6 +22,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="V3-Kinetic" component={V3Kinetic} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
     <Composition id="V4-Terminal" component={V4Terminal} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
     <Composition id="Cooking-AyamMasakLemak" component={Cooking} durationInFrames={Math.ceil(COOK_TOTAL * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="TikTok-Jersey09" component={ProductPromo} defaultProps={JERSEY_09} durationInFrames={Math.ceil(PROMO_BEATS * 0.48 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="V5-Soft" component={V5Soft} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
   </>
 );
