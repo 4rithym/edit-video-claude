@@ -1,0 +1,876 @@
+{
+ "total": 390.0,
+ "blocks": [
+  {
+   "id": "intro",
+   "type": "card",
+   "start": 0.0,
+   "dur": 15,
+   "min": 15
+  },
+  {
+   "id": "about",
+   "type": "card",
+   "start": 15.0,
+   "dur": 26,
+   "min": 26
+  },
+  {
+   "id": "ingredients",
+   "type": "card",
+   "start": 41.0,
+   "dur": 12,
+   "min": 12
+  },
+  {
+   "id": "show",
+   "type": "clip",
+   "start": 53.0,
+   "dur": 21.6,
+   "in": 0.0,
+   "out": 21.6,
+   "label": null
+  },
+  {
+   "id": "step1",
+   "type": "step",
+   "start": 74.6,
+   "dur": 3.6,
+   "n": 1,
+   "title": "准备香料",
+   "sub": "Prepare the spices",
+   "min": 3.6
+  },
+  {
+   "id": "prep",
+   "type": "clip",
+   "start": 78.2,
+   "dur": 75.9,
+   "in": 21.6,
+   "out": 97.5,
+   "label": "第一步 · 准备香料"
+  },
+  {
+   "id": "onion",
+   "type": "clip",
+   "start": 154.1,
+   "dur": 21.9,
+   "in": 211.9,
+   "out": 233.8,
+   "label": "第一步 · 准备香料"
+  },
+  {
+   "id": "step2",
+   "type": "step",
+   "start": 176.0,
+   "dur": 3.6,
+   "n": 2,
+   "title": "打香料酱",
+   "sub": "Blend the spice paste",
+   "min": 3.6
+  },
+  {
+   "id": "blend",
+   "type": "clip",
+   "start": 179.6,
+   "dur": 15.3,
+   "in": 233.8,
+   "out": 249.1,
+   "label": "第二步 · 打香料酱"
+  },
+  {
+   "id": "step3",
+   "type": "step",
+   "start": 194.9,
+   "dur": 3.6,
+   "n": 3,
+   "title": "煮鸡肉",
+   "sub": "Cook the chicken",
+   "min": 3.6
+  },
+  {
+   "id": "pot",
+   "type": "clip",
+   "start": 198.5,
+   "dur": 21.4,
+   "in": 249.1,
+   "out": 270.5,
+   "label": "第三步 · 煮鸡肉"
+  },
+  {
+   "id": "cube",
+   "type": "clip",
+   "start": 219.9,
+   "dur": 9.3,
+   "in": 270.5,
+   "out": 279.8,
+   "label": "第三步 · 煮鸡肉"
+  },
+  {
+   "id": "water",
+   "type": "clip",
+   "start": 229.2,
+   "dur": 20.2,
+   "in": 279.8,
+   "out": 300.0,
+   "label": "第三步 · 煮鸡肉"
+  },
+  {
+   "id": "leaf",
+   "type": "clip",
+   "start": 249.4,
+   "dur": 20.0,
+   "in": 300.0,
+   "out": 320.0,
+   "label": "第三步 · 煮鸡肉"
+  },
+  {
+   "id": "step4",
+   "type": "step",
+   "start": 269.4,
+   "dur": 3.6,
+   "n": 4,
+   "title": "加入椰浆",
+   "sub": "Add the coconut milk",
+   "min": 3.6
+  },
+  {
+   "id": "coconut",
+   "type": "clip",
+   "start": 273.0,
+   "dur": 20.0,
+   "in": 320.0,
+   "out": 340.0,
+   "label": "第四步 · 加入椰浆"
+  },
+  {
+   "id": "simmer",
+   "type": "clip",
+   "start": 293.0,
+   "dur": 16.1,
+   "in": 340.0,
+   "out": 356.1,
+   "label": "第四步 · 加入椰浆",
+   "timer": true
+  },
+  {
+   "id": "final",
+   "type": "final",
+   "start": 309.1,
+   "dur": 11.9,
+   "in": 356.1,
+   "out": 363.0,
+   "hold": 5.0
+  },
+  {
+   "id": "recap",
+   "type": "card",
+   "start": 321.0,
+   "dur": 20,
+   "min": 20
+  },
+  {
+   "id": "vocab",
+   "type": "card",
+   "start": 341.0,
+   "dur": 30,
+   "min": 30
+  },
+  {
+   "id": "thanks",
+   "type": "card",
+   "start": 371.0,
+   "dur": 9,
+   "min": 9
+  },
+  {
+   "id": "cited",
+   "type": "card",
+   "start": 380.0,
+   "dur": 10,
+   "min": 10
+  }
+ ],
+ "lines": [
+  {
+   "block": "intro",
+   "t": 1.6,
+   "d": 2.227,
+   "text": "大家好！我叫哈里斯。",
+   "pinyin": "dà jiā hǎo！ wǒ jiào hā lǐ sī。",
+   "english": "Hello everyone! My name is Harith.",
+   "tip": null,
+   "wav": "01.wav"
+  },
+  {
+   "block": "intro",
+   "t": 4.227,
+   "d": 4.182,
+   "text": "今天我要教大家做一道马来西亚菜：黄姜椰浆鸡。",
+   "pinyin": "jīn tiān wǒ yào jiào dà jiā zuò yī dào mǎ lái xī yà cài： huáng jiāng yē jiāng jī。",
+   "english": "Today I will teach you a Malaysian dish: Ayam Masak Lemak.",
+   "tip": null,
+   "wav": "02.wav"
+  },
+  {
+   "block": "intro",
+   "t": 8.809,
+   "d": 0.86,
+   "text": "我们一起来做吧！",
+   "pinyin": "wǒ men yì qǐ lái zuò ba！",
+   "english": "Let's cook together!",
+   "tip": null,
+   "wav": "03.wav"
+  },
+  {
+   "block": "about",
+   "t": 15.6,
+   "d": 3.477,
+   "text": "黄姜椰浆鸡，马来语叫 Ayam Masak Lemak。",
+   "pinyin": "huáng jiāng yē jiāng jī， mǎ lái yǔ jiào  Ayam Masak Lemak。",
+   "english": "In Malay this dish is called Ayam Masak Lemak.",
+   "tip": null,
+   "wav": "04.wav"
+  },
+  {
+   "block": "about",
+   "t": 19.477,
+   "d": 3.648,
+   "text": "“Lemak”的意思是用椰浆煮，所以味道很香浓。",
+   "pinyin": "“Lemak” de yì si shì yòng yē jiāng zhǔ， suǒ yǐ wèi dào hěn xiāng nóng。",
+   "english": "“Lemak” means cooked with coconut milk, so it is rich and creamy.",
+   "tip": null,
+   "wav": "05.wav"
+  },
+  {
+   "block": "about",
+   "t": 23.526,
+   "d": 2.865,
+   "text": "黄姜让这道菜变成漂亮的黄色。",
+   "pinyin": "huáng jiāng ràng zhè dào cài biàn chéng piào liàng de huáng sè。",
+   "english": "Turmeric gives the dish its beautiful yellow colour.",
+   "tip": null,
+   "wav": "06.wav"
+  },
+  {
+   "block": "about",
+   "t": 26.791,
+   "d": 2.626,
+   "text": "马来西亚人常常和白饭一起吃。",
+   "pinyin": "mǎ lái xī yà rén cháng cháng hé bái fàn yì qǐ chī。",
+   "english": "Malaysians usually eat it with white rice.",
+   "tip": null,
+   "wav": "07.wav"
+  },
+  {
+   "block": "about",
+   "t": 29.816,
+   "d": 2.863,
+   "text": "它的味道又香又辣，非常下饭。",
+   "pinyin": "tā de wèi dào yòu xiāng yòu là， fēi cháng xià fàn。",
+   "english": "It is fragrant and spicy, perfect with rice.",
+   "tip": null,
+   "wav": "08.wav"
+  },
+  {
+   "block": "ingredients",
+   "t": 41.5,
+   "d": 1.113,
+   "text": "我们需要这些材料。",
+   "pinyin": "wǒ men xū yào zhè xiē cái liào。",
+   "english": "We need these ingredients.",
+   "tip": null,
+   "wav": "09.wav"
+  },
+  {
+   "block": "ingredients",
+   "t": 43.013,
+   "d": 1.416,
+   "text": "一共有十种材料。",
+   "pinyin": "yī gòng yǒu shí zhǒng cái liào。",
+   "english": "There are ten ingredients in total.",
+   "tip": null,
+   "wav": "10.wav"
+  },
+  {
+   "block": "show",
+   "t": 53.3,
+   "d": 0.546,
+   "text": "辣椒，",
+   "pinyin": "là jiāo，",
+   "english": "Chili,",
+   "tip": null,
+   "wav": "11.wav"
+  },
+  {
+   "block": "show",
+   "t": 57.1,
+   "d": 0.486,
+   "text": "黄姜，",
+   "pinyin": "huáng jiāng，",
+   "english": "turmeric,",
+   "tip": null,
+   "wav": "12.wav"
+  },
+  {
+   "block": "show",
+   "t": 59.1,
+   "d": 0.817,
+   "text": "红葱头，",
+   "pinyin": "hóng cōng tóu，",
+   "english": "shallot,",
+   "tip": null,
+   "wav": "13.wav"
+  },
+  {
+   "block": "show",
+   "t": 61.4,
+   "d": 0.681,
+   "text": "马铃薯，",
+   "pinyin": "mǎ líng shǔ，",
+   "english": "potato,",
+   "tip": null,
+   "wav": "14.wav"
+  },
+  {
+   "block": "show",
+   "t": 63.2,
+   "d": 0.642,
+   "text": "亚参片，",
+   "pinyin": "yà cān piàn，",
+   "english": "dried garcinia slices,",
+   "tip": null,
+   "wav": "15.wav"
+  },
+  {
+   "block": "show",
+   "t": 65.1,
+   "d": 0.649,
+   "text": "香茅，",
+   "pinyin": "xiāng máo，",
+   "english": "lemongrass,",
+   "tip": null,
+   "wav": "16.wav"
+  },
+  {
+   "block": "show",
+   "t": 66.9,
+   "d": 0.573,
+   "text": "黄姜叶，",
+   "pinyin": "huáng jiāng yè，",
+   "english": "turmeric leaf,",
+   "tip": null,
+   "wav": "17.wav"
+  },
+  {
+   "block": "show",
+   "t": 69.2,
+   "d": 0.588,
+   "text": "鸡精块，",
+   "pinyin": "jī jīng kuài，",
+   "english": "chicken stock cube,",
+   "tip": null,
+   "wav": "18.wav"
+  },
+  {
+   "block": "show",
+   "t": 71.2,
+   "d": 0.501,
+   "text": "椰浆，",
+   "pinyin": "yē jiāng，",
+   "english": "coconut milk,",
+   "tip": null,
+   "wav": "19.wav"
+  },
+  {
+   "block": "show",
+   "t": 73.0,
+   "d": 0.69,
+   "text": "还有鸡肉。",
+   "pinyin": "hái yǒu jī ròu。",
+   "english": "and chicken.",
+   "tip": null,
+   "wav": "20.wav"
+  },
+  {
+   "block": "step1",
+   "t": 74.9,
+   "d": 1.598,
+   "text": "第一步：准备香料。",
+   "pinyin": "dì yī bù： zhǔn bèi xiāng liào。",
+   "english": "Step one: prepare the spices.",
+   "tip": null,
+   "wav": "21.wav"
+  },
+  {
+   "block": "prep",
+   "t": 82.2,
+   "d": 1.581,
+   "text": "先把辣椒切成小段。",
+   "pinyin": "xiān bǎ là jiāo qiè chéng xiǎo duàn。",
+   "english": "First, cut the chilies into small pieces.",
+   "tip": null,
+   "wav": "22.wav"
+  },
+  {
+   "block": "prep",
+   "t": 95.2,
+   "d": 1.337,
+   "text": "然后把黄姜去皮。",
+   "pinyin": "rán hòu bǎ huáng jiāng qù pí。",
+   "english": "Then peel the turmeric.",
+   "tip": null,
+   "wav": "23.wav"
+  },
+  {
+   "block": "prep",
+   "t": 105.2,
+   "d": 3.709,
+   "text": "黄姜的颜色很黄，会让菜变成漂亮的黄色。",
+   "pinyin": "huáng jiāng de yán sè hěn huáng， huì ràng cài biàn chéng piào liàng de huáng sè。",
+   "english": "Turmeric is very yellow; it makes the dish a beautiful yellow.",
+   "tip": null,
+   "wav": "24.wav"
+  },
+  {
+   "block": "prep",
+   "t": 115.2,
+   "d": 4.226,
+   "text": "小贴士：黄姜会染色，切的时候可以戴手套。",
+   "pinyin": "xiǎo tiē shì： huáng jiāng huì rǎn sè， qiè de shí hòu kě yǐ dài shǒu tào。",
+   "english": "Tip: turmeric stains, so you can wear gloves when cutting it.",
+   "tip": "Tip: turmeric stains — wear gloves!",
+   "wav": "25.wav"
+  },
+  {
+   "block": "prep",
+   "t": 125.2,
+   "d": 1.435,
+   "text": "把黄姜切成薄片。",
+   "pinyin": "bǎ huáng jiāng qiè chéng báo piàn。",
+   "english": "Slice the turmeric thinly.",
+   "tip": null,
+   "wav": "26.wav"
+  },
+  {
+   "block": "prep",
+   "t": 136.2,
+   "d": 1.608,
+   "text": "切菜的时候要小心哦。",
+   "pinyin": "qiè cài de shí hòu yào xiǎo xīn ó。",
+   "english": "Be careful when cutting.",
+   "tip": "Safety first: keep your fingers curled",
+   "wav": "27.wav"
+  },
+  {
+   "block": "prep",
+   "t": 146.2,
+   "d": 2.16,
+   "text": "切好的材料都放进碗里。",
+   "pinyin": "qiè hǎo de cái liào dōu fàng jìn wǎn lǐ。",
+   "english": "Put all the cut ingredients into the bowl.",
+   "tip": null,
+   "wav": "28.wav"
+  },
+  {
+   "block": "onion",
+   "t": 155.1,
+   "d": 3.475,
+   "text": "接下来，把红葱头去皮，切成小块。",
+   "pinyin": "jiē xià lái， bǎ hóng cōng tóu qù pí， qiè chéng xiǎo kuài。",
+   "english": "Next, peel the shallot and cut it into small pieces.",
+   "tip": null,
+   "wav": "29.wav"
+  },
+  {
+   "block": "onion",
+   "t": 165.1,
+   "d": 2.522,
+   "text": "红葱头会让香料酱更香。",
+   "pinyin": "hóng cōng tóu huì ràng xiāng liào jiàng gèng xiāng。",
+   "english": "Shallot makes the spice paste more fragrant.",
+   "tip": null,
+   "wav": "30.wav"
+  },
+  {
+   "block": "step2",
+   "t": 176.3,
+   "d": 1.657,
+   "text": "第二步：打香料酱。",
+   "pinyin": "dì èr bù： dǎ xiāng liào jiàng。",
+   "english": "Step two: blend the spice paste.",
+   "tip": null,
+   "wav": "31.wav"
+  },
+  {
+   "block": "blend",
+   "t": 180.1,
+   "d": 3.923,
+   "text": "把辣椒、黄姜和红葱头放进搅拌机。",
+   "pinyin": "bǎ là jiāo、 huáng jiāng hé hóng cōng tóu fàng jìn jiǎo bàn jī。",
+   "english": "Put the chili, turmeric and shallot into the blender.",
+   "tip": null,
+   "wav": "32.wav"
+  },
+  {
+   "block": "blend",
+   "t": 187.6,
+   "d": 1.61,
+   "text": "打成细细的香料酱。",
+   "pinyin": "dǎ chéng xì xì de xiāng liào jiàng。",
+   "english": "Blend into a fine spice paste.",
+   "tip": null,
+   "wav": "33.wav"
+  },
+  {
+   "block": "step3",
+   "t": 195.2,
+   "d": 1.678,
+   "text": "第三步：煮鸡肉。",
+   "pinyin": "dì sān bù： zhǔ jī ròu。",
+   "english": "Step three: cook the chicken.",
+   "tip": null,
+   "wav": "34.wav"
+  },
+  {
+   "block": "pot",
+   "t": 199.5,
+   "d": 1.268,
+   "text": "先把鸡肉放进锅里。",
+   "pinyin": "xiān bǎ jī ròu fàng jìn guō lǐ。",
+   "english": "First, put the chicken into the pot.",
+   "tip": null,
+   "wav": "35.wav"
+  },
+  {
+   "block": "pot",
+   "t": 206.0,
+   "d": 1.127,
+   "text": "再倒入香料酱。",
+   "pinyin": "zài dào rù xiāng liào jiàng。",
+   "english": "Then pour in the spice paste.",
+   "tip": null,
+   "wav": "36.wav"
+  },
+  {
+   "block": "pot",
+   "t": 211.5,
+   "d": 2.841,
+   "text": "搅拌均匀，让鸡肉都沾上香料。",
+   "pinyin": "jiǎo bàn jūn yún， ràng jī ròu dōu zhān shàng xiāng liào。",
+   "english": "Stir well so the chicken is coated with the spices.",
+   "tip": null,
+   "wav": "37.wav"
+  },
+  {
+   "block": "cube",
+   "t": 220.4,
+   "d": 2.405,
+   "text": "加一块鸡精块，味道会更好。",
+   "pinyin": "jiā yī kuài jī jīng kuài， wèi dào huì gèng hǎo。",
+   "english": "Add a chicken stock cube for more flavour.",
+   "tip": null,
+   "wav": "38.wav"
+  },
+  {
+   "block": "water",
+   "t": 230.2,
+   "d": 0.936,
+   "text": "然后加一点水，",
+   "pinyin": "rán hòu jiā yì diǎn shuǐ，",
+   "english": "Then add a little water,",
+   "tip": null,
+   "wav": "39.wav"
+  },
+  {
+   "block": "water",
+   "t": 234.2,
+   "d": 0.922,
+   "text": "放入马铃薯。",
+   "pinyin": "fàng rù mǎ líng shǔ。",
+   "english": "and put in the potatoes.",
+   "tip": null,
+   "wav": "40.wav"
+  },
+  {
+   "block": "water",
+   "t": 240.2,
+   "d": 1.498,
+   "text": "用中火煮一煮。",
+   "pinyin": "yòng zhōng huǒ zhǔ yī zhǔ。",
+   "english": "Cook over medium heat.",
+   "tip": "Medium heat 🔥",
+   "wav": "41.wav"
+  },
+  {
+   "block": "leaf",
+   "t": 252.4,
+   "d": 2.122,
+   "text": "现在放入黄姜叶和亚参片。",
+   "pinyin": "xiàn zài fàng rù huáng jiāng yè hé yà cān piàn。",
+   "english": "Now add the turmeric leaf and dried garcinia slices.",
+   "tip": null,
+   "wav": "42.wav"
+  },
+  {
+   "block": "leaf",
+   "t": 260.4,
+   "d": 2.793,
+   "text": "亚参片有一点酸，汤会更开胃。",
+   "pinyin": "yà cān piàn yǒu yì diǎn suān， tāng huì gèng kāi wèi。",
+   "english": "Garcinia is a little sour, it makes the gravy more appetising.",
+   "tip": "Garcinia adds a gentle sourness",
+   "wav": "43.wav"
+  },
+  {
+   "block": "step4",
+   "t": 269.7,
+   "d": 1.861,
+   "text": "第四步：加入椰浆。",
+   "pinyin": "dì sì bù： jiā rù yē jiāng。",
+   "english": "Step four: add the coconut milk.",
+   "tip": null,
+   "wav": "44.wav"
+  },
+  {
+   "block": "coconut",
+   "t": 274.0,
+   "d": 1.998,
+   "text": "倒入椰浆，慢慢搅拌。",
+   "pinyin": "dào rù yē jiāng， màn màn jiǎo bàn。",
+   "english": "Pour in the coconut milk and stir slowly.",
+   "tip": null,
+   "wav": "45.wav"
+  },
+  {
+   "block": "coconut",
+   "t": 280.5,
+   "d": 2.889,
+   "text": "汤变成了漂亮的黄色，好香啊！",
+   "pinyin": "tāng biàn chéng le piào liàng de huáng sè， hǎo xiāng a！",
+   "english": "The gravy turns a beautiful yellow, it smells great!",
+   "tip": null,
+   "wav": "46.wav"
+  },
+  {
+   "block": "coconut",
+   "t": 287.0,
+   "d": 2.365,
+   "text": "小贴士：椰浆要用小火煮。",
+   "pinyin": "xiǎo tiē shì： yē jiāng yào yòng xiǎo huǒ zhǔ。",
+   "english": "Tip: cook coconut milk on low heat.",
+   "tip": "Tip: low heat, so the coconut milk won't split",
+   "wav": "47.wav"
+  },
+  {
+   "block": "simmer",
+   "t": 294.0,
+   "d": 2.163,
+   "text": "盖上锅盖，再煮十分钟。",
+   "pinyin": "gài shàng guō gài， zài zhǔ shí fēn zhōng。",
+   "english": "Cover the pot and cook for ten more minutes.",
+   "tip": null,
+   "wav": "48.wav"
+  },
+  {
+   "block": "simmer",
+   "t": 302.0,
+   "d": 2.072,
+   "text": "鸡肉熟了，就可以盛出来了。",
+   "pinyin": "jī ròu shú le， jiù kě yǐ shèng chū lái le。",
+   "english": "When the chicken is cooked, it is ready to serve.",
+   "tip": null,
+   "wav": "49.wav"
+  },
+  {
+   "block": "final",
+   "t": 309.7,
+   "d": 1.554,
+   "text": "黄姜椰浆鸡做好了！",
+   "pinyin": "huáng jiāng yē jiāng jī zuò hǎo le！",
+   "english": "Ayam Masak Lemak is ready!",
+   "tip": null,
+   "wav": "50.wav"
+  },
+  {
+   "block": "final",
+   "t": 311.654,
+   "d": 2.211,
+   "text": "又香又辣，非常好吃！",
+   "pinyin": "yòu xiāng yòu là， fēi cháng hǎo chī！",
+   "english": "Fragrant, spicy and very delicious!",
+   "tip": null,
+   "wav": "51.wav"
+  },
+  {
+   "block": "recap",
+   "t": 321.6,
+   "d": 0.832,
+   "text": "我们来复习一下。",
+   "pinyin": "wǒ men lái fù xí yī xià。",
+   "english": "Let's do a quick recap.",
+   "tip": null,
+   "wav": "52.wav"
+  },
+  {
+   "block": "recap",
+   "t": 324.4,
+   "d": 1.568,
+   "text": "第一步，准备香料。",
+   "pinyin": "dì yī bù， zhǔn bèi xiāng liào。",
+   "english": "Step one, prepare the spices.",
+   "tip": null,
+   "wav": "53.wav"
+  },
+  {
+   "block": "recap",
+   "t": 328.4,
+   "d": 1.629,
+   "text": "第二步，打香料酱。",
+   "pinyin": "dì èr bù， dǎ xiāng liào jiàng。",
+   "english": "Step two, blend the spice paste.",
+   "tip": null,
+   "wav": "54.wav"
+  },
+  {
+   "block": "recap",
+   "t": 332.4,
+   "d": 1.595,
+   "text": "第三步，煮鸡肉。",
+   "pinyin": "dì sān bù， zhǔ jī ròu。",
+   "english": "Step three, cook the chicken.",
+   "tip": null,
+   "wav": "55.wav"
+  },
+  {
+   "block": "recap",
+   "t": 336.4,
+   "d": 1.826,
+   "text": "第四步，加入椰浆。",
+   "pinyin": "dì sì bù， jiā rù yē jiāng。",
+   "english": "Step four, add the coconut milk.",
+   "tip": null,
+   "wav": "56.wav"
+  },
+  {
+   "block": "vocab",
+   "t": 341.6,
+   "d": 2.332,
+   "text": "今天的生词，我们一起学一学。",
+   "pinyin": "jīn tiān de shēng cí， wǒ men yì qǐ xué yī xué。",
+   "english": "Let's learn today's new words together.",
+   "tip": null,
+   "wav": "57.wav"
+  },
+  {
+   "block": "vocab",
+   "t": 345.0,
+   "d": 0.555,
+   "text": "黄姜。",
+   "pinyin": "huáng jiāng。",
+   "english": "Turmeric.",
+   "tip": null,
+   "wav": "58.wav"
+  },
+  {
+   "block": "vocab",
+   "t": 348.2,
+   "d": 0.537,
+   "text": "椰浆。",
+   "pinyin": "yē jiāng。",
+   "english": "Coconut milk.",
+   "tip": null,
+   "wav": "59.wav"
+  },
+  {
+   "block": "vocab",
+   "t": 351.4,
+   "d": 0.501,
+   "text": "辣椒。",
+   "pinyin": "là jiāo。",
+   "english": "Chili.",
+   "tip": null,
+   "wav": "60.wav"
+  },
+  {
+   "block": "vocab",
+   "t": 354.6,
+   "d": 0.47,
+   "text": "鸡肉。",
+   "pinyin": "jī ròu。",
+   "english": "Chicken.",
+   "tip": null,
+   "wav": "61.wav"
+  },
+  {
+   "block": "vocab",
+   "t": 357.8,
+   "d": 0.639,
+   "text": "香茅。",
+   "pinyin": "xiāng máo。",
+   "english": "Lemongrass.",
+   "tip": null,
+   "wav": "62.wav"
+  },
+  {
+   "block": "vocab",
+   "t": 361.0,
+   "d": 0.427,
+   "text": "搅拌。",
+   "pinyin": "jiǎo bàn。",
+   "english": "To stir.",
+   "tip": null,
+   "wav": "63.wav"
+  },
+  {
+   "block": "vocab",
+   "t": 364.2,
+   "d": 0.502,
+   "text": "煮。",
+   "pinyin": "zhǔ。",
+   "english": "To cook / boil.",
+   "tip": null,
+   "wav": "64.wav"
+  },
+  {
+   "block": "vocab",
+   "t": 367.4,
+   "d": 0.527,
+   "text": "好吃。",
+   "pinyin": "hǎo chī。",
+   "english": "Delicious.",
+   "tip": null,
+   "wav": "65.wav"
+  },
+  {
+   "block": "thanks",
+   "t": 371.8,
+   "d": 0.906,
+   "text": "谢谢大家观看！",
+   "pinyin": "xiè xiè dà jiā guān kàn！",
+   "english": "Thank you for watching!",
+   "tip": null,
+   "wav": "66.wav"
+  },
+  {
+   "block": "thanks",
+   "t": 373.106,
+   "d": 1.299,
+   "text": "希望你们喜欢这道菜。",
+   "pinyin": "xī wàng nǐ men xǐ huān zhè dào cài。",
+   "english": "I hope you like this dish.",
+   "tip": null,
+   "wav": "67.wav"
+  },
+  {
+   "block": "thanks",
+   "t": 374.805,
+   "d": 0.44,
+   "text": "再见！",
+   "pinyin": "zài jiàn！",
+   "english": "Goodbye!",
+   "tip": null,
+   "wav": "68.wav"
+  }
+ ]
+}

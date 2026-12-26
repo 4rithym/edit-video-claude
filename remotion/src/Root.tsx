@@ -10,6 +10,7 @@ import { V4Terminal } from "./v6/V4Terminal";
 import { V5Soft } from "./v6/V5Soft";
 import { loadFonts } from "./theme";
 import { Cooking, COOK_TOTAL } from "./cook/Cooking";
+import { Cooking2, COOK2_TOTAL } from "./cook/Cooking2";
 import { ProductPromo, JERSEY_09, PROMO_BEATS } from "./tiktok/ProductPromo";
 import { Review, JERSEY_REVIEW } from "./tiktok/Review";
 
@@ -25,6 +26,7 @@ export const RemotionRoot: React.FC = () => (
     <Composition id="Cooking-AyamMasakLemak" component={Cooking} durationInFrames={Math.ceil(COOK_TOTAL * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="TikTok-Jersey09" component={ProductPromo} defaultProps={JERSEY_09} durationInFrames={Math.ceil(PROMO_BEATS * 0.48 * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="TikTok-Review-Jersey09" component={Review} defaultProps={JERSEY_REVIEW} durationInFrames={Math.ceil(JERSEY_REVIEW.cues.total * FPS)} fps={FPS} width={W} height={H} />
+    <Composition id="Cooking-v2" component={Cooking2} durationInFrames={Math.ceil(COOK2_TOTAL * FPS)} fps={FPS} width={W} height={H} />
     <Composition id="V5-Soft" component={V5Soft} durationInFrames={DURATION} fps={FPS} width={W} height={H} />
   </>
 );
