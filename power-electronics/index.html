@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Railway DC traction chopper</title>
+<meta name="claude:search" content="An animated, narrated explainer about power electronics in railway electrification, built around a 1.5 kV step-down (buck) DC traction chopper. Five scenes play like a video with Play, Pause, Previous, Next, a progress bar, voiceover in English or Bahasa Melayu and bilingual subtitles. Dark navy circuit diagrams show glowing cyan and amber current flow, an oscilloscope with PWM duty cycle buttons, regenerative braking and UN SDG cards.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050d1a;--navy:#0a1a30;--panel:#0f2542;--line:#1f3d63;--ink:#e8f1fb;--mute:#8fa6c2;--cyan:#22e3ff;--amber:#ffb020;--red:#ff4d5e;--green:#3ee08f}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{color-scheme:dark;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:16px max(16px,3vw) 32px}
+h1{font-size:clamp(22px,3vw,34px);line-height:1.08;margin:6px 0 4px;font-weight:800}
+.sub{color:var(--mute);margin:0 0 14px;font-size:15px}
+.stage{position:relative;width:100%;aspect-ratio:16/9;background:var(--navy);border-radius:14px;overflow:hidden;container-type:inline-size;border:1px solid var(--line)}
+.scene{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .6s ease;pointer-events:none}
+.scene.on{opacity:1}
+svg text{font-family:Figtree,system-ui,sans-serif}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.caps{position:absolute;left:4%;right:4%;bottom:1.6%;text-align:center;pointer-events:none}
+.caps span{display:inline-block;background:rgba(3,9,20,.82);border:1px solid rgba(34,227,255,.25);padding:.45em .9em;border-radius:.6em;font-size:clamp(13px,2.05cqw,22px);line-height:1.35;max-width:100%}
+.caps small{display:block;color:var(--mute);font-size:.8em;margin-top:.15em}
+.caps.off{display:none}
+.bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+button{font:inherit;font-weight:600;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;min-width:44px;padding:0 14px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+button:hover{border-color:var(--cyan)}
+button:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+button[aria-pressed=true]{background:#0f3b55;border-color:var(--cyan)}
+button.play{background:var(--cyan);color:#041423;border-color:var(--cyan);padding:0 20px}
+button svg{width:18px;height:18px;fill:currentColor}
+.prog{flex:1 1 220px;display:flex;gap:4px;height:44px;align-items:center;cursor:pointer}
+.prog div{flex:1;height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.prog i{display:block;height:100%;width:0;background:var(--cyan)}
+.where{color:var(--mute);font-size:14px;white-space:nowrap}
+.tools{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:10px;min-height:44px}
+.tools .lbl{color:var(--mute);font-size:14px;margin-right:4px}
+.note{color:var(--mute);font-size:13px;margin-top:10px}
+@media (prefers-reduced-motion:reduce){.scene{transition:none}}
+</style>
+</head>
+<body>
+<main>
+<h1>Power electronics in railway electrification</h1>
+<p class="sub">1.5 kV step-down DC traction chopper · <i>Elektronik kuasa dalam sistem elektrifikasi kereta api</i></p>
+
+<div class="stage" id="stage">
+  <!-- ============ SCENE 1 ============ -->
+  <svg class="scene" id="s1" viewBox="0 0 1600 900" role="img" aria-label="Electric train under a 25 kV catenary, then the traction power chain from catenary to motors">
+    <defs>
+      <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#061123"/><stop offset="1" stop-color="#0c2443"/></linearGradient>
+      <linearGradient id="body" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe9f5"/><stop offset="1" stop-color="#8ea3bd"/></linearGradient>
+      <marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#22e3ff"/></marker>
+      <marker id="ara" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#ffb020"/></marker>
+    </defs>
+    <rect width="1600" height="900" fill="url(#sky)"/>
+    <g id="s1train">
+      <path d="M0 560 Q200 500 420 540 T860 520 T1300 545 T1600 520 V900 H0z" fill="#0a1d36"/>
+      <g id="masts"></g>
+      <path d="M0 250 H1600" stroke="#5f7fa6" stroke-width="3"/>
+      <path id="contact" d="M0 300 H1600" stroke="#9fb8d6" stroke-width="3"/>
+      <text x="40" y="232" font-size="30" fill="#9fb8d6">25 kV · 50 Hz overhead catenary  ·  <tspan font-style="italic">talian atas</tspan></text>
+      <rect x="0" y="690" width="1600" height="14" fill="#2a3e58"/>
+      <g id="sleepers"></g>
+      <g id="train">
+        <path d="M60 520 L60 470 L120 444 H560 Q660 444 700 520 L706 600 H60z" fill="url(#body)"/>
+        <path d="M60 560 H704" stroke="#22e3ff" stroke-width="10"/>
+        <path d="M560 456 Q640 458 680 512 L600 512z" fill="#13304f"/>
+        <g fill="#13304f"><rect x="110" y="470" width="80" height="38" rx="6"/><rect x="210" y="470" width="80" height="38" rx="6"/><rect x="310" y="470" width="80" height="38" rx="6"/><rect x="410" y="470" width="80" height="38" rx="6"/></g>
+        <circle cx="150" cy="612" r="26" fill="#1b2b40"/><circle cx="260" cy="612" r="26" fill="#1b2b40"/><circle cx="500" cy="612" r="26" fill="#1b2b40"/><circle cx="610" cy="612" r="26" fill="#1b2b40"/>
+        <path d="M300 444 L340 372 L380 444 M340 372 L300 302 H380" stroke="#c9d6e6" stroke-width="6" fill="none"/>
+        <g id="spark"><circle cx="340" cy="301" r="16" fill="#22e3ff" opacity=".25"/><circle cx="340" cy="301" r="7" fill="#e8fbff"/></g>
+      </g>
+    </g>
+    <g id="chain" opacity="0"></g>
+    <g id="chips" opacity="0"></g>
+  </svg>
+
+  <!-- ============ SCENE 2 ============ -->
+  <svg class="scene" id="s2" viewBox="0 0 1600 900" role="img" aria-label="Buck chopper schematic with switch ON and freewheeling OFF current paths">
+    <rect width="1600" height="900" fill="#0a1a30"/>
+    <text x="60" y="80" font-size="40" font-weight="800" fill="#e8f1fb">1.5 kV step-down (buck) DC chopper</text>
+    <text x="60" y="120" font-size="28" fill="#8fa6c2" font-style="italic">Pencincang AT langkah turun · NI Multisim model</text>
+    <g fill="none" stroke="#5f7fa6" stroke-width="5" stroke-linecap="round">
+      <path d="M180 250 H440 M540 250 H700 M940 250 H1240 V410 M1240 530 V690 H180 V520 M180 420 V250"/>
+      <path d="M640 250 V410 M640 530 V690"/>
+      <path d="M1040 250 V440 M1040 500 V690"/>
+    </g>
+    <!-- V1 battery -->
+    <g stroke="#e8f1fb" stroke-width="6"><path d="M140 420 H220"/><path d="M160 450 H200" stroke-width="10"/><path d="M140 490 H220"/><path d="M160 520 H200" stroke-width="10"/></g>
+    <text x="70" y="400" font-size="30" fill="#e8f1fb">V1</text><text x="40" y="580" font-size="28" class="mono" fill="#22e3ff">1,500 V</text>
+    <!-- S1 switch -->
+    <circle cx="440" cy="250" r="8" fill="#e8f1fb"/><circle cx="540" cy="250" r="8" fill="#e8f1fb"/>
+    <path id="blade" d="M440 250 L540 250" stroke="#e8f1fb" stroke-width="7" stroke-linecap="round"/>
+    <text x="440" y="205" font-size="30" fill="#e8f1fb">S1 · IGBT</text>
+    <text x="400" y="330" font-size="26" fill="#8fa6c2">3.3 kV / 1,500 A</text>
+    <rect x="400" y="352" width="180" height="70" rx="10" fill="#0f2542" stroke="#1f3d63"/>
+    <path id="gatewave" fill="none" stroke="#ff4d5e" stroke-width="4"/>
+    <text x="400" y="456" font-size="26" fill="#ff8a95">PWM 1 kHz gate</text>
+    <!-- D1 diode pointing up (cathode at node A) -->
+    <path d="M600 530 H680 L640 460z" fill="#e8f1fb"/><path d="M600 458 H680" stroke="#e8f1fb" stroke-width="7"/>
+    <path d="M640 460 V410" stroke="#5f7fa6" stroke-width="5"/>
+    <text x="700" y="500" font-size="30" fill="#e8f1fb">D1</text><text x="700" y="534" font-size="24" fill="#8fa6c2">freewheeling</text>
+    <circle cx="640" cy="250" r="9" fill="#22e3ff"/><text x="650" y="230" font-size="26" fill="#8fa6c2">A</text>
+    <!-- L1 -->
+    <path d="M700 250 q20 -50 40 0 q20 -50 40 0 q20 -50 40 0 q20 -50 40 0 q20 -50 40 0 q20 -50 40 0" fill="none" stroke="#e8f1fb" stroke-width="6"/>
+    <text x="740" y="170" font-size="30" fill="#e8f1fb">L1 · 2.5 mH</text>
+    <!-- C1 -->
+    <path d="M990 440 H1090 M990 500 H1090" stroke="#e8f1fb" stroke-width="8"/>
+    <text x="870" y="480" font-size="30" fill="#e8f1fb">C1</text><text x="830" y="514" font-size="24" fill="#8fa6c2">2,000 µF</text>
+    <!-- R1 -->
+    <path d="M1240 410 l-30 10 l60 20 l-60 20 l60 20 l-60 20 l60 20 l-30 10" fill="none" stroke="#e8f1fb" stroke-width="6"/>
+    <text x="1290" y="460" font-size="30" fill="#e8f1fb">R1 · 3 Ω</text><text x="1290" y="494" font-size="24" fill="#8fa6c2">traction load</text>
+    <!-- current paths (invisible, sampled for particles) -->
+    <path id="pOn" d="M180 420 V250 H1240 V690 H180 V520" fill="none" stroke="none"/>
+    <path id="pOff" d="M640 690 V250 H1240 V690 H640" fill="none" stroke="none"/>
+    <g id="s2dots"></g>
+    <!-- state banner + inductor current -->
+    <rect x="60" y="705" width="640" height="84" rx="14" fill="#0f2542" stroke="#1f3d63"/>
+    <text id="s2state" x="90" y="742" font-size="36" font-weight="800" fill="#22e3ff">Switch ON · t_on</text>
+    <text id="s2state2" x="90" y="776" font-size="26" fill="#8fa6c2">Suis HIDUP · inductor charging</text>
+    <rect x="740" y="705" width="800" height="84" rx="14" fill="#0f2542" stroke="#1f3d63"/>
+    <text x="760" y="732" font-size="24" fill="#8fa6c2">Inductor current iL (never reaches zero → CCM)</text>
+    <path id="ilwave" fill="none" stroke="#22e3ff" stroke-width="4"/>
+    <line x1="760" y1="780" x2="1520" y2="780" stroke="#1f3d63" stroke-width="2"/>
+    <text x="1330" y="200" font-size="26" fill="#8fa6c2">f_sw = 1 kHz</text>
+    <text x="1330" y="232" font-size="26" fill="#8fa6c2">CCM ✓</text>
+  </svg>
+
+  <!-- ============ SCENE 3 ============ -->
+  <svg class="scene" id="s3" viewBox="0 0 1600 900" role="img" aria-label="Oscilloscope of PWM and output voltage beside a train whose speed follows the duty cycle">
+    <rect width="1600" height="900" fill="#0a1a30"/>
+    <text x="60" y="80" font-size="40" font-weight="800" fill="#e8f1fb">Duty cycle is the accelerator</text>
+    <text x="60" y="118" font-size="28" fill="#8fa6c2" font-style="italic">Kitar tugas ialah pemecut elektronik</text>
+    <rect x="60" y="150" width="720" height="440" rx="16" fill="#041018" stroke="#1f3d63" stroke-width="3"/>
+    <g id="grid3" stroke="#12324a" stroke-width="2"></g>
+    <path id="chB" fill="none" stroke="#ff4d5e" stroke-width="5"/>
+    <path id="chA" fill="none" stroke="#22e3ff" stroke-width="6"/>
+    <text x="84" y="190" font-size="26" fill="#22e3ff">CH A · Vo (regulated DC)</text>
+    <text x="84" y="222" font-size="26" fill="#ff8a95">CH B · PWM gate</text>
+    <text id="chAval" x="760" y="190" text-anchor="end" font-size="28" class="mono" fill="#22e3ff">453.35 V</text>
+    <text x="60" y="660" font-size="44" font-weight="800" fill="#e8f1fb">V<tspan font-size="30" dy="8">o</tspan><tspan dy="-8"> = d × V</tspan><tspan font-size="30" dy="8">i</tspan></text>
+    <text id="formula" x="60" y="716" font-size="34" class="mono" fill="#ffb020">0.30 × 1,500 V = 450.0 V</text>
+    <text id="tonlbl" x="60" y="760" font-size="28" fill="#8fa6c2">t_on = 0.3 ms of T = 1 ms</text>
+    <rect x="820" y="150" width="720" height="290" rx="16" fill="#071a2e" stroke="#1f3d63" stroke-width="3"/>
+    <g id="poles3"></g>
+    <rect x="820" y="390" width="720" height="10" fill="#2a3e58"/>
+    <g id="train3" transform="translate(1000 0)">
+      <path d="M0 380 V322 L34 304 H260 Q318 304 340 380z" fill="url(#body)"/>
+      <path d="M0 356 H338" stroke="#22e3ff" stroke-width="7"/>
+      <g fill="#13304f"><rect x="40" y="318" width="50" height="24" rx="4"/><rect x="110" y="318" width="50" height="24" rx="4"/><rect x="180" y="318" width="50" height="24" rx="4"/></g>
+    </g>
+    <text id="spdtxt" x="840" y="190" font-size="28" font-weight="800" fill="#ffb020">Slow acceleration</text>
+    <text id="spdtxt2" x="840" y="222" font-size="24" fill="#8fa6c2" font-style="italic">Pecutan perlahan meninggalkan stesen</text>
+    <g id="tbl3"></g>
+  </svg>
+
+  <!-- ============ SCENE 4 ============ -->
+  <svg class="scene" id="s4" viewBox="0 0 1600 900" role="img" aria-label="Train braking downhill with energy flowing back to the catenary or into a braking resistor, plus challenge icons">
+    <rect width="1600" height="900" fill="#0a1a30"/>
+    <text x="60" y="80" font-size="40" font-weight="800" fill="#e8f1fb">Regenerative braking</text>
+    <text x="60" y="118" font-size="28" fill="#8fa6c2" font-style="italic">Brek regeneratif · tenaga mengalir balik</text>
+    <path d="M60 200 L860 420" stroke="#2a3e58" stroke-width="12"/>
+    <path d="M60 210 L860 430 V470 H60z" fill="#0c2240"/>
+    <g id="train4"><g transform="rotate(15.4)">
+      <path d="M0 -8 V-60 L30 -76 H230 Q284 -76 304 -8z" fill="url(#body)"/>
+      <path d="M0 -30 H302" stroke="#3ee08f" stroke-width="7"/>
+      <g fill="#13304f"><rect x="36" y="-66" width="46" height="22" rx="4"/><rect x="100" y="-66" width="46" height="22" rx="4"/><rect x="164" y="-66" width="46" height="22" rx="4"/></g>
+    </g></g>
+    <text x="60" y="505" font-size="26" fill="#3ee08f">Motors act as generators · motor menjadi penjana</text>
+    <g id="chain4"></g>
+    <g id="brk">
+      <path d="M915 660 V690" stroke="#5f7fa6" stroke-width="5"/>
+      <rect id="brkr" x="815" y="690" width="200" height="60" rx="10" fill="#2a1418" stroke="#ff4d5e" stroke-width="3"/>
+      <path d="M835 720 l15 -16 l30 32 l30 -32 l30 32 l30 -32 l30 32 l15 -16" fill="none" stroke="#ff8a95" stroke-width="5"/>
+      <text x="1035" y="716" font-size="26" fill="#ff8a95">Braking resistor</text><text x="1035" y="744" font-size="24" fill="#8fa6c2" font-style="italic">perintang brek</text>
+    </g>
+    <g id="chal"></g>
+  </svg>
+
+  <!-- ============ SCENE 5 ============ -->
+  <svg class="scene" id="s5" viewBox="0 0 1600 900" role="img" aria-label="Four UN SDG cards, 7, 9, 11 and 13, and the course banner">
+    <rect width="1600" height="900" fill="#0a1a30"/>
+    <text x="60" y="80" font-size="40" font-weight="800" fill="#e8f1fb">Sustainability impact</text>
+    <text x="60" y="118" font-size="28" fill="#8fa6c2" font-style="italic">Impak kelestarian · UN Sustainable Development Goals</text>
+    <g id="sdgs"></g>
+    <g id="banner" opacity="0">
+      <rect x="60" y="668" width="1480" height="118" rx="18" fill="#0f2542" stroke="#22e3ff" stroke-width="3"/>
+      <text x="800" y="722" text-anchor="middle" font-size="42" font-weight="800" fill="#e8f1fb">BPB23203 Power Electronics — Railway Electrification System</text>
+      <text x="800" y="764" text-anchor="middle" font-size="26" fill="#8fa6c2" font-style="italic">Elektronik Kuasa · Sistem Elektrifikasi Kereta Api · 1.5 kV DC traction chopper</text>
+    </g>
+  </svg>
+
+  <div class="caps" id="caps"><span><b id="capEn"></b><small id="capMs"></small></span></div>
+</div>
+
+<div class="bar">
+  <button class="play" id="play" aria-label="Play"><svg viewBox="0 0 24 24"><path id="playIcon" d="M7 4l13 8-13 8z"/></svg><span id="playTxt">Play</span></button>
+  <button id="prev" aria-label="Previous scene"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button>
+  <button id="next" aria-label="Next scene"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button>
+  <div class="prog" id="prog" role="slider" aria-label="Progress" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" tabindex="0"></div>
+  <span class="where" id="where">Scene 1 / 5</span>
+  <button id="voice" aria-pressed="true">Voice on</button>
+  <button id="lang" aria-pressed="false">Narration: EN</button>
+  <button id="cc" aria-pressed="true">Subtitles</button>
+</div>
+<div class="tools" id="tools"></div>
+<p class="note" id="note">Voiceover uses your browser's built-in speech voices. Keyboard: Space play/pause, ← → scenes.</p>
+</main>
+
+<script>
+{
+const $ = (id) => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* ---------- narration ---------- */
+const SCENES = [
+ { name: "Title & overview", segs: [
+  ["Modern electric railways run on power electronics.", "Kereta api elektrik moden bergantung kepada elektronik kuasa."],
+  ["The train collects 25 kilovolt, 50 hertz AC power from the overhead catenary through its pantograph.", "Kereta api menerima kuasa AU 25 kilovolt, 50 hertz daripada talian atas melalui pantograf."],
+  ["On board, a traction transformer steps the voltage down, and a four-quadrant PWM rectifier converts it into a stable DC link.", "Di dalam kereta api, transformer tarikan menurunkan voltan, dan penerus PWM empat kuadran menukarkannya kepada pautan AT yang stabil."],
+  ["An IGBT DC chopper regulates that DC link, and a three-phase inverter produces variable voltage and variable frequency for the traction motors.", "Pencincang AT IGBT mengawal pautan AT itu, dan penyongsang tiga fasa menghasilkan voltan dan frekuensi boleh ubah untuk motor tarikan."],
+  ["The result is zero local emissions, high efficiency, and regenerative braking that returns energy to the grid.", "Hasilnya: sifar pelepasan setempat, kecekapan tinggi, dan brek regeneratif yang memulangkan tenaga ke grid."]]},
+ { name: "1.5 kV buck chopper", segs: [
+  ["This is our 1.5 kilovolt step-down DC chopper, modelled in NI Multisim.", "Ini ialah pencincang AT langkah turun 1.5 kilovolt kami, yang dimodelkan dalam NI Multisim."],
+  ["A 1,500 volt DC source feeds a 3.3 kilovolt, 1,500 ampere IGBT switch, driven by a 1 kilohertz PWM signal.", "Sumber AT 1,500 volt membekalkan suis IGBT 3.3 kilovolt, 1,500 ampere, yang dipacu oleh isyarat PWM 1 kilohertz."],
+  ["When the switch is on, current flows from the source, through the IGBT and the 2.5 millihenry inductor, into the 3 ohm traction load, charging the inductor.", "Apabila suis hidup, arus mengalir dari sumber, melalui IGBT dan induktor 2.5 milihenry, ke beban tarikan 3 ohm, sambil mengecas induktor."],
+  ["When the switch turns off, the inductor keeps the current moving through freewheeling diode D1, so the load current never stops. This is continuous conduction mode.", "Apabila suis dimatikan, induktor mengekalkan aliran arus melalui diod roda bebas D1, jadi arus beban tidak pernah terputus. Inilah mod konduksi berterusan."],
+  ["Because the IGBT is always fully on or fully off, very little power is lost as heat, and the 2,000 microfarad capacitor smooths the output voltage.", "Oleh sebab IGBT sentiasa hidup sepenuhnya atau mati sepenuhnya, sangat sedikit kuasa hilang sebagai haba, dan kapasitor 2,000 mikrofarad melicinkan voltan keluaran."]]},
+ { name: "PWM duty cycle", segs: [
+  ["The output voltage is set by the duty cycle: V out equals d times V in.", "Voltan keluaran ditentukan oleh kitar tugas: V keluar sama dengan d darab V masuk."],
+  ["At 30 percent duty, the switch is on for 0.3 milliseconds of every 1 millisecond period. Theory gives 450 volts, and Multisim measured 453.35 volts. The train pulls gently out of the station.", "Pada kitar tugas 30 peratus, suis hidup selama 0.3 milisaat dalam setiap tempoh 1 milisaat. Teori memberi 450 volt, dan Multisim mengukur 453.35 volt. Kereta api bergerak perlahan meninggalkan stesen."],
+  ["At 50 percent, theory gives 750 volts and the simulation shows 748.4 volts: steady cruising speed.", "Pada 50 peratus, teori memberi 750 volt dan simulasi menunjukkan 748.4 volt: kelajuan jelajah yang stabil."],
+  ["At 80 percent, theory gives 1,200 volts and the simulation 1,195 volts, enough for high speed or climbing a gradient.", "Pada 80 peratus, teori memberi 1,200 volt dan simulasi 1,195 volt, cukup untuk kelajuan tinggi atau mendaki cerun."],
+  ["Every result is within one percent of theory. Widening the pulse raises the voltage linearly, so the PWM duty cycle is the train's electronic accelerator.", "Setiap keputusan berada dalam lingkungan satu peratus daripada teori. Pelebaran denyut menaikkan voltan secara linear, jadi kitar tugas PWM ialah pemecut elektronik kereta api."]]},
+ { name: "Regenerative braking", segs: [
+  ["When the train brakes or runs downhill, the traction motors work as generators.", "Apabila kereta api membrek atau menuruni cerun, motor tarikan bertindak sebagai penjana."],
+  ["Energy flows backwards: through the inverter, into the DC link, and through the four-quadrant converter back to the 25 kilovolt catenary for other trains to use.", "Tenaga mengalir secara songsang: melalui penyongsang, ke pautan AT, dan melalui penukar empat kuadran kembali ke talian atas 25 kilovolt untuk digunakan oleh kereta api lain."],
+  ["If the line cannot accept the energy, the DC chopper diverts it to a braking resistor instead.", "Jika talian tidak dapat menerima tenaga itu, pencincang AT menyalurkannya ke perintang brek."],
+  ["Engineers must also manage grid unbalance and harmonics, and low-frequency oscillation between trains and the power supply.", "Jurutera juga perlu menangani ketidakseimbangan grid dan harmonik, serta ayunan frekuensi rendah antara kereta api dan bekalan kuasa."],
+  ["In future, power electronic traction transformers and silicon carbide MOSFETs will make traction systems lighter, faster switching and more efficient.", "Pada masa depan, transformer tarikan elektronik kuasa dan MOSFET silikon karbida akan menjadikan sistem tarikan lebih ringan, lebih pantas bersuis dan lebih cekap."]]},
+ { name: "UN SDGs & conclusion", segs: [
+  ["Power electronics makes rail transport clean, efficient and low carbon.", "Elektronik kuasa menjadikan pengangkutan rel bersih, cekap dan rendah karbon."],
+  ["It supports SDG 7, affordable and clean energy, by cutting losses and recovering braking energy.", "Ia menyokong SDG 7, tenaga mampu milik dan bersih, dengan mengurangkan kehilangan dan memulihkan tenaga brek."],
+  ["SDG 9, industry, innovation and infrastructure, through advanced IGBT and silicon carbide converters.", "SDG 9, industri, inovasi dan infrastruktur, melalui penukar IGBT dan silikon karbida termaju."],
+  ["SDG 11, sustainable cities, with quiet, zero-emission urban rail.", "SDG 11, bandar mampan, dengan rel bandar yang senyap dan sifar pelepasan."],
+  ["And SDG 13, climate action, by moving people and freight with far less carbon. Thank you for watching.", "Dan SDG 13, tindakan iklim, dengan mengangkut penumpang dan barangan dengan karbon yang jauh lebih rendah. Terima kasih kerana menonton."]]},
+];
+
+/* ---------- particle flows ---------- */
+function flow(path, group, n, color) {
+  const len = path.getTotalLength(), dots = [];
+  for (let i = 0; i < n; i++) {
+    const g = el("g", {}, group);
+    el("circle", { r: 14, fill: color, opacity: 0.22 }, g);
+    el("circle", { r: 6, fill: "#f2fdff" }, g);
+    dots.push(g);
+  }
+  return {
+    set(t, speed, show, reverse) {
+      dots.forEach((d, i) => {
+        if (!show) { d.setAttribute("opacity", 0); return; }
+        let u = ((reduce ? 0 : t * speed) + i / n) % 1; if (reverse) u = 1 - u;
+        const p = path.getPointAtLength(u * len);
+        d.setAttribute("transform", `translate(${p.x} ${p.y})`); d.setAttribute("opacity", 1);
+      });
+    },
+    color(c) { dots.forEach((d) => d.firstChild.setAttribute("fill", c)); },
+  };
+}
+
+/* ---------- scene 1 build ---------- */
+const masts = $("masts"), sleepers = $("sleepers");
+for (let x = 60; x < 1600; x += 300) { el("path", { d: `M${x} 690 V230 M${x} 250 H${x + 40}`, stroke: "#3d5a80", "stroke-width": 8 }, masts); }
+for (let x = 0; x < 1600; x += 40) el("rect", { x, y: 704, width: 20, height: 10, fill: "#1c2d43" }, sleepers);
+const CHAIN = [["25 kV AC catenary", "Talian atas AU", "50 Hz supply"], ["Traction transformer", "Transformer tarikan", "LFTT step-down"], ["4QC PWM rectifier", "Penerus 4 kuadran", "AC → DC"],
+  ["DC link & IGBT chopper", "Pautan AT & pencincang", "regulates Vdc"], ["3-phase VSI", "Penyongsang 3 fasa", "DC → VVVF AC"], ["Traction motors", "Motor tarikan", "torque & speed"]];
+const chain = $("chain"), boxes = [];
+el("rect", { x: 0, y: 0, width: 1600, height: 900, fill: "#0a1a30", opacity: 0.86 }, chain);
+el("text", { x: 60, y: 110, "font-size": 40, "font-weight": 800, fill: "#e8f1fb" }, chain).textContent = "From catenary to wheels";
+el("text", { x: 60, y: 150, "font-size": 28, fill: "#8fa6c2", "font-style": "italic" }, chain).textContent = "Rantaian kuasa tarikan";
+const flows1 = [];
+CHAIN.forEach(([en, ms, spec], i) => {
+  const x = 40 + i * 258, g = el("g", {}, chain);
+  const r = el("rect", { x, y: 330, width: 228, height: 210, rx: 18, fill: "#0f2542", stroke: "#1f3d63", "stroke-width": 3 }, g);
+  const words = en.split(" "), mid = Math.ceil(words.length / 2);
+  el("text", { x: x + 114, y: 392, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#e8f1fb" }, g).textContent = words.slice(0, mid).join(" ");
+  el("text", { x: x + 114, y: 428, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#e8f1fb" }, g).textContent = words.slice(mid).join(" ");
+  el("text", { x: x + 114, y: 474, "text-anchor": "middle", "font-size": 24, fill: "#8fa6c2", "font-style": "italic" }, g).textContent = ms;
+  el("text", { x: x + 114, y: 516, "text-anchor": "middle", "font-size": 26, fill: "#ffb020", class: "mono" }, g).textContent = spec;
+  boxes.push(r);
+  if (i < 5) {
+    el("path", { d: `M${x + 232} 435 H${x + 254}`, stroke: "#22e3ff", "stroke-width": 4, "marker-end": "url(#ar)" }, chain);
+    flows1.push(flow(el("path", { d: `M${x + 228} 435 H${x + 258}`, fill: "none" }, chain), chain, 1, "#22e3ff"));
+  }
+});
+const chainPath = el("path", { d: "M154 580 H1444", fill: "none", stroke: "#1f3d63", "stroke-width": 4 }, chain);
+const fChain = flow(chainPath, chain, 10, "#22e3ff");
+const chips = $("chips");
+[["Zero local emissions", "Sifar pelepasan setempat"], ["High efficiency", "Kecekapan tinggi"], ["Regenerative braking", "Brek regeneratif"]].forEach(([en, ms], i) => {
+  const x = 60 + i * 500;
+  el("rect", { x, y: 630, width: 470, height: 100, rx: 50, fill: "#0f3b55", stroke: "#22e3ff", "stroke-width": 2 }, chips);
+  el("text", { x: x + 235, y: 674, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#e8f1fb" }, chips).textContent = en;
+  el("text", { x: x + 235, y: 708, "text-anchor": "middle", "font-size": 24, fill: "#8fa6c2", "font-style": "italic" }, chips).textContent = ms;
+});
+
+/* ---------- scene 2 build ---------- */
+const s2dots = $("s2dots");
+const fOn = flow($("pOn"), s2dots, 16, "#22e3ff"), fOff = flow($("pOff"), s2dots, 12, "#ffb020");
+
+/* ---------- scene 3 build ---------- */
+const grid3 = $("grid3");
+for (let i = 1; i < 10; i++) el("line", { x1: 60 + i * 72, y1: 150, x2: 60 + i * 72, y2: 590 }, grid3);
+for (let i = 1; i < 8; i++) el("line", { x1: 60, y1: 150 + i * 55, x2: 780, y2: 150 + i * 55 }, grid3);
+const poles3 = $("poles3"), poles = [];
+for (let i = 0; i < 6; i++) poles.push(el("rect", { x: 0, y: 250, width: 10, height: 140, fill: "#3d5a80" }, poles3));
+const DUTY = [
+  { d: 0.3, th: 450.0, sim: 453.35, err: "+0.74%", en: "Slow acceleration", ms: "Pecutan perlahan meninggalkan stesen" },
+  { d: 0.5, th: 750.0, sim: 748.40, err: "−0.21%", en: "Steady cruising speed", ms: "Kelajuan jelajah yang stabil" },
+  { d: 0.8, th: 1200.0, sim: 1195.0, err: "−0.42%", en: "High speed / climbing gradient", ms: "Kelajuan tinggi / mendaki cerun" },
+];
+const tbl = $("tbl3"), rows = [];
+el("rect", { x: 820, y: 470, width: 720, height: 300, rx: 16, fill: "#0f2542", stroke: "#1f3d63", "stroke-width": 3 }, tbl);
+[["Duty d", 850], ["Theory", 1000], ["Multisim", 1190], ["Error", 1380]].forEach(([h, x]) => el("text", { x, y: 515, "font-size": 26, fill: "#8fa6c2", "font-weight": 600 }, tbl).textContent = h);
+DUTY.forEach((r, i) => {
+  const y = 540 + i * 74;
+  const bg = el("rect", { x: 836, y, width: 688, height: 64, rx: 10, fill: "transparent" }, tbl);
+  const f = (v) => v.toLocaleString("en-US", { minimumFractionDigits: v % 1 ? 2 : 1, maximumFractionDigits: 2 }) + " V";
+  [[`${r.d * 100}%`, 850], [f(r.th), 1000], [f(r.sim), 1190], [r.err, 1380]].forEach(([tx, x]) => el("text", { x, y: y + 43, "font-size": 30, class: "mono", fill: "#e8f1fb" }, tbl).textContent = tx);
+  rows.push(bg);
+});
+
+/* ---------- scene 4 build ---------- */
+const chain4 = $("chain4");
+const C4 = [["Catenary", "Talian atas"], ["LFTT", "Transformer"], ["4QC", "Penukar 4Q"], ["DC link", "Pautan AT"], ["VSI", "Penyongsang"], ["Motors", "Motor"]];
+C4.forEach(([en, ms], i) => {
+  const x = 60 + i * 250;
+  el("rect", { x, y: 540, width: 210, height: 120, rx: 14, fill: "#0f2542", stroke: i === 3 ? "#ffb020" : "#1f3d63", "stroke-width": 3 }, chain4);
+  el("text", { x: x + 105, y: 592, "text-anchor": "middle", "font-size": 32, "font-weight": 800, fill: "#e8f1fb" }, chain4).textContent = en;
+  el("text", { x: x + 105, y: 630, "text-anchor": "middle", "font-size": 24, fill: "#8fa6c2", "font-style": "italic" }, chain4).textContent = ms;
+  if (i < 5) el("path", { d: `M${x + 246} 600 H${x + 214}`, stroke: "#3ee08f", "stroke-width": 4, "marker-end": "url(#ara)" }, chain4);
+});
+const pRegen = el("path", { d: "M1400 522 H165", fill: "none" }, chain4);
+const pBrake = el("path", { d: "M1400 522 H915 V700", fill: "none" }, chain4);
+const fRegen = flow(pRegen, chain4, 12, "#3ee08f"), fBrake = flow(pBrake, chain4, 10, "#ff4d5e");
+const lineTxt = el("text", { x: 60, y: 770, "font-size": 30, "font-weight": 800, fill: "#3ee08f" }, chain4);
+const chal = $("chal"), chalCards = [];
+[["Grid unbalance & harmonics", "Ketidakseimbangan grid & harmonik", "M0 40 q15 -40 30 0 q8 30 16 0 q15 -40 30 0 q8 30 16 0 q15 -40 30 0"],
+ ["Low-frequency oscillation (LFO)", "Ayunan frekuensi rendah", "M0 40 q40 -60 80 0 q40 60 80 0"],
+ ["Future: PETTs & SiC MOSFETs", "Masa depan: PETT & MOSFET SiC", "M20 10 h80 v60 h-80z M35 0 v10 M60 0 v10 M85 0 v10 M35 70 v10 M60 70 v10 M85 70 v10"]].forEach(([en, ms, d], i) => {
+  const y = 140 + i * 125, g = el("g", { opacity: 0 }, chal);
+  el("rect", { x: 940, y, width: 600, height: 110, rx: 16, fill: "#0f2542", stroke: "#1f3d63", "stroke-width": 3 }, g);
+  el("path", { d, transform: `translate(970 ${y + 15})`, fill: "none", stroke: i === 2 ? "#22e3ff" : "#ffb020", "stroke-width": 5 }, g);
+  el("text", { x: 1150, y: y + 50, "font-size": 30, "font-weight": 800, fill: "#e8f1fb" }, g).textContent = en;
+  el("text", { x: 1150, y: y + 86, "font-size": 24, fill: "#8fa6c2", "font-style": "italic" }, g).textContent = ms;
+  chalCards.push(g);
+});
+
+/* ---------- scene 5 build ---------- */
+const sdgs = $("sdgs"), sdgCards = [];
+[["7", "#fcc30b", "Affordable & clean energy", "Tenaga mampu milik & bersih", "Low losses · regenerative braking", "M60 10 L30 70 H58 L44 120 L92 48 H64 L80 10z"],
+ ["9", "#fd6925", "Industry, innovation & infrastructure", "Industri, inovasi & infrastruktur", "IGBT & SiC converters", "M60 30 a30 30 0 1 0 0.1 0 M60 0 v20 M60 100 v20 M0 60 h20 M100 60 h20"],
+ ["11", "#fd9d24", "Sustainable cities & communities", "Bandar & komuniti mampan", "Quiet, zero-emission urban rail", "M10 120 V50 h30 v70 M40 120 V20 h40 v100 M80 120 V60 h30 v60 M0 120 h120"],
+ ["13", "#3f7e44", "Climate action", "Tindakan iklim", "Far less CO₂ per passenger-km", "M60 10 a50 50 0 1 0 0.1 0 M10 60 h100 M60 10 q-30 50 0 100 M60 10 q30 50 0 100"]].forEach(([n, c, en, ms, how, d], i) => {
+  const x = 60 + i * 375, g = el("g", { opacity: 0 }, sdgs);
+  el("rect", { x, y: 150, width: 355, height: 490, rx: 20, fill: c }, g);
+  el("text", { x: x + 28, y: 250, "font-size": 88, "font-weight": 800, fill: "#fff" }, g).textContent = n;
+  el("text", { x: x + 28, y: 285, "font-size": 26, "font-weight": 800, fill: "#fff" }, g).textContent = "SDG";
+  el("path", { d, transform: `translate(${x + 200} 190)`, fill: "none", stroke: "#fff", "stroke-width": 7, "stroke-linecap": "round", "stroke-linejoin": "round" }, g);
+  const w = en.split(" "), m = Math.ceil(w.length / 2);
+  el("text", { x: x + 28, y: 380, "font-size": 30, "font-weight": 800, fill: "#fff" }, g).textContent = w.slice(0, m).join(" ");
+  el("text", { x: x + 28, y: 416, "font-size": 30, "font-weight": 800, fill: "#fff" }, g).textContent = w.slice(m).join(" ");
+  el("text", { x: x + 28, y: 462, "font-size": 24, fill: "#fff", opacity: 0.9, "font-style": "italic" }, g).textContent = ms;
+  el("rect", { x: x + 20, y: 530, width: 315, height: 90, rx: 12, fill: "rgba(0,0,0,.22)" }, g);
+  const hw = how.split(" · ");
+  hw.forEach((h, k) => el("text", { x: x + 40, y: 568 + k * 34, "font-size": 24, fill: "#fff", "font-weight": 600 }, g).textContent = h);
+  sdgCards.push(g);
+});
+
+/* ---------- state & playback ---------- */
+const st = { sc: 0, seg: 0, playing: false, voice: true, lang: "en", cc: true, segStart: performance.now(), duty: 0, manualDuty: null, sw: "auto", line: "auto", token: 0 };
+try { const saved = JSON.parse(localStorage.getItem("pe-prefs") || "{}"); Object.assign(st, { voice: saved.voice ?? true, lang: saved.lang ?? "en", cc: saved.cc ?? true }); } catch (e) {}
+const savePrefs = () => { try { localStorage.setItem("pe-prefs", JSON.stringify({ voice: st.voice, lang: st.lang, cc: st.cc })); } catch (e) {} };
+const text = (sc, seg) => SCENES[sc].segs[seg][st.lang === "ms" ? 1 : 0];
+const est = (t) => Math.max(2600, t.length * 62);
+let timer = 0, voices = [];
+const loadVoices = () => { voices = "speechSynthesis" in window ? speechSynthesis.getVoices() : []; noteVoice(); };
+if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
+function pickVoice(lang) {
+  const pref = lang === "ms" ? ["ms", "id"] : ["en-GB", "en-US", "en"];
+  for (const p of pref) { const v = voices.filter((v) => v.lang.toLowerCase().startsWith(p.toLowerCase())); if (v.length) return v.find((x) => /natural|google|online/i.test(x.name)) || v[0]; }
+  return null;
+}
+function noteVoice() {
+  const n = $("note");
+  if (!("speechSynthesis" in window)) { n.textContent = "This browser has no speech voices, so the video plays with subtitles only. Keyboard: Space play/pause, ← → scenes."; return; }
+  if (st.lang === "ms") {
+    const v = pickVoice("ms");
+    n.textContent = v ? `Narration voice: ${v.name} (${v.lang}). Keyboard: Space play/pause, ← → scenes.` : "No Malay voice is installed on this device, so your browser's default voice reads the Malay text. Keyboard: Space play/pause, ← → scenes.";
+  } else n.textContent = "Voiceover uses your browser's built-in speech voices. Keyboard: Space play/pause, ← → scenes.";
+}
+function stopSpeech() { st.token++; clearTimeout(timer); if ("speechSynthesis" in window) speechSynthesis.cancel(); }
+function speakSeg() {
+  stopSpeech();
+  const tok = st.token, t = text(st.sc, st.seg);
+  st.segStart = performance.now(); st.segEst = est(t);
+  const done = () => { if (tok !== st.token || !st.playing) return; clearTimeout(timer); advance(); };
+  if (st.voice && "speechSynthesis" in window) {
+    const u = new SpeechSynthesisUtterance(t);
+    u.lang = st.lang === "ms" ? "ms-MY" : "en-GB";
+    const v = pickVoice(st.lang); if (v) { u.voice = v; u.lang = v.lang; }
+    u.rate = st.lang === "ms" ? 0.98 : 1.0;
+    u.onend = () => setTimeout(done, 350); u.onerror = () => setTimeout(done, 350);
+    timer = setTimeout(done, st.segEst * 2.2 + 3000);
+    speechSynthesis.speak(u);
+  } else timer = setTimeout(done, st.segEst + 400);
+}
+function advance() {
+  if (st.seg < SCENES[st.sc].segs.length - 1) st.seg++;
+  else if (st.sc < SCENES.length - 1) { st.sc++; st.seg = 0; st.manualDuty = null; }
+  else { setPlaying(false); return; }
+  showScene(); speakSeg();
+}
+function setPlaying(p) {
+  st.playing = p;
+  $("playTxt").textContent = p ? "Pause" : "Play"; $("play").setAttribute("aria-label", p ? "Pause" : "Play");
+  $("playIcon").setAttribute("d", p ? "M6 4h4v16H6zM14 4h4v16h-4z" : "M7 4l13 8-13 8z");
+  if (p) speakSeg(); else stopSpeech();
+}
+function goScene(i) { st.sc = Math.max(0, Math.min(SCENES.length - 1, i)); st.seg = 0; st.manualDuty = null; st.sw = "auto"; st.line = "auto"; showScene(); if (st.playing) speakSeg(); else st.segStart = performance.now(); }
+
+/* ---------- UI ---------- */
+const prog = $("prog");
+prog.innerHTML = SCENES.map(() => "<div><i></i></div>").join("");
+function showScene() {
+  document.querySelectorAll(".scene").forEach((s, i) => s.classList.toggle("on", i === st.sc));
+  $("where").textContent = `Scene ${st.sc + 1} / 5 · ${SCENES[st.sc].name}`;
+  prog.setAttribute("aria-valuenow", st.sc + 1);
+  const [en, ms] = SCENES[st.sc].segs[st.seg];
+  $("capEn").textContent = st.lang === "ms" ? ms : en; $("capMs").textContent = st.lang === "ms" ? en : ms;
+  $("caps").classList.toggle("off", !st.cc);
+  buildTools();
+}
+function buildTools() {
+  const t = $("tools"); t.innerHTML = "";
+  const add = (label, on, fn) => { const b = document.createElement("button"); b.textContent = label; b.setAttribute("aria-pressed", on); b.onclick = fn; t.appendChild(b); };
+  const lbl = (s) => { const l = document.createElement("span"); l.className = "lbl"; l.textContent = s; t.appendChild(l); };
+  if (st.sc === 1) { lbl("Switch S1:"); add("Auto (slowed 1 kHz)", st.sw === "auto", () => { st.sw = "auto"; buildTools(); }); add("Hold ON", st.sw === "on", () => { st.sw = "on"; buildTools(); }); add("Hold OFF", st.sw === "off", () => { st.sw = "off"; buildTools(); }); }
+  if (st.sc === 2) { lbl("Try a duty cycle:"); DUTY.forEach((d, i) => add(`${d.d * 100}%`, st.duty === i, () => { st.manualDuty = i; buildTools(); })); }
+  if (st.sc === 3) { lbl("Catenary line:"); add("Receptive → back to grid", st.line === "grid", () => { st.line = "grid"; buildTools(); }); add("Non-receptive → resistor", st.line === "res", () => { st.line = "res"; buildTools(); }); add("Follow narration", st.line === "auto", () => { st.line = "auto"; buildTools(); }); }
+}
+$("play").onclick = () => setPlaying(!st.playing);
+$("prev").onclick = () => goScene(st.seg > 0 ? st.sc : st.sc - 1);
+$("next").onclick = () => goScene(st.sc + 1);
+prog.onclick = (e) => { const r = prog.getBoundingClientRect(); goScene(Math.floor(((e.clientX - r.left) / r.width) * SCENES.length)); };
+prog.onkeydown = (e) => { if (e.key === "ArrowRight") goScene(st.sc + 1); if (e.key === "ArrowLeft") goScene(st.sc - 1); };
+const syncBtns = () => {
+  $("voice").textContent = st.voice ? "Voice on" : "Voice muted"; $("voice").setAttribute("aria-pressed", st.voice);
+  $("lang").textContent = st.lang === "ms" ? "Narration: BM" : "Narration: EN"; $("lang").setAttribute("aria-pressed", st.lang === "ms");
+  $("cc").setAttribute("aria-pressed", st.cc); noteVoice();
+};
+$("voice").onclick = () => { st.voice = !st.voice; savePrefs(); syncBtns(); if (st.playing) speakSeg(); };
+$("lang").onclick = () => { st.lang = st.lang === "ms" ? "en" : "ms"; savePrefs(); syncBtns(); showScene(); if (st.playing) speakSeg(); };
+$("cc").onclick = () => { st.cc = !st.cc; savePrefs(); syncBtns(); showScene(); };
+addEventListener("keydown", (e) => {
+  if (e.target.closest && e.target.closest("button") && e.key === " ") return;
+  if (e.key === " ") { e.preventDefault(); setPlaying(!st.playing); }
+  if (e.key === "ArrowRight" && e.target === document.body) goScene(st.sc + 1);
+  if (e.key === "ArrowLeft" && e.target === document.body) goScene(st.sc - 1);
+});
+
+/* ---------- per-frame drawing ---------- */
+const lerp = (a, b, k) => a + (b - a) * k;
+function frame(now) {
+  const t = now / 1000, seg = st.seg, segK = Math.min(1, (now - st.segStart) / (st.segEst || 3000));
+  // progress
+  [...prog.children].forEach((d, i) => { d.firstChild.style.width = i < st.sc ? "100%" : i > st.sc ? "0%" : `${((st.seg + (st.playing ? segK : 0)) / SCENES[i].segs.length) * 100}%`; });
+
+  if (st.sc === 0) {
+    const trainX = reduce ? 400 : ((t * 160) % 2400) - 760;
+    $("train").setAttribute("transform", `translate(${trainX} 0)`);
+    $("spark").setAttribute("opacity", reduce ? 1 : 0.5 + 0.5 * Math.sin(t * 40));
+    const showChain = seg >= 2;
+    chain.setAttribute("opacity", showChain ? 1 : 0); $("s1train").setAttribute("opacity", showChain ? 0.35 : 1);
+    boxes.forEach((b, i) => b.setAttribute("stroke", (seg === 2 && i <= 2) || (seg === 3 && i >= 3) || seg >= 4 ? "#22e3ff" : "#1f3d63"));
+    flows1.forEach((f) => f.set(t, 0.9, showChain, false)); fChain.set(t, 0.12, showChain, false);
+    chips.setAttribute("opacity", seg >= 4 ? 1 : 0);
+  }
+  if (st.sc === 1) {
+    let on = st.sw === "on" ? true : st.sw === "off" ? false : seg === 2 ? true : seg === 3 ? false : (t % 2.4) < 1.2;
+    $("blade").setAttribute("d", on ? "M440 250 L540 250" : "M440 250 L525 200");
+    fOn.set(t, 0.16, on, false); fOff.set(t, 0.2, !on, false);
+    $("s2state").textContent = on ? "Switch ON · t_on" : "Switch OFF · t_off";
+    $("s2state").setAttribute("fill", on ? "#22e3ff" : "#ffb020");
+    $("s2state2").textContent = on ? "Suis HIDUP · inductor charging, V1 → S1 → L1 → load" : "Suis MATI · freewheeling D1 → L1 → load";
+    // gate & iL waves (slowed view of 1 kHz)
+    let g = "", il = "";
+    for (let x = 0; x <= 170; x += 2) { const ph = ((x / 60) + t * 0.42) % 1; g += `${x ? "L" : "M"}${405 + x} ${ph < 0.5 ? 366 : 408}`; }
+    for (let x = 0; x <= 760; x += 4) { const ph = ((x / 190) + t * 0.42) % 1; const y = ph < 0.5 ? lerp(774, 746, ph / 0.5) : lerp(746, 774, (ph - 0.5) / 0.5); il += `${x ? "L" : "M"}${760 + x} ${y}`; }
+    $("gatewave").setAttribute("d", g); $("ilwave").setAttribute("d", il);
+  }
+  if (st.sc === 2) {
+    let di = st.manualDuty ?? (seg >= 1 && seg <= 3 ? seg - 1 : seg === 4 ? Math.floor(t / 3) % 3 : 0);
+    if (di !== st.duty) { st.duty = di; buildTools(); }
+    const D = DUTY[di];
+    let b = "";
+    for (let x = 0; x <= 720; x += 3) { const ph = ((x / 144) + t * 0.3) % 1; b += `${x ? "L" : "M"}${60 + x} ${ph < D.d ? 300 : 560}`; }
+    $("chB").setAttribute("d", b);
+    const vy = 560 - (D.sim / 1500) * 330;
+    let a = ""; for (let x = 0; x <= 720; x += 6) a += `${x ? "L" : "M"}${60 + x} ${vy + Math.sin(x / 11 + t * 6) * 2}`;
+    $("chA").setAttribute("d", a);
+    $("chAval").textContent = D.sim.toLocaleString("en-US", { minimumFractionDigits: 2 }) + " V";
+    $("formula").textContent = `${D.d.toFixed(2)} × 1,500 V = ${D.th.toLocaleString("en-US", { minimumFractionDigits: 1 })} V`;
+    $("tonlbl").textContent = `t_on = ${D.d * 1} ms of T = 1 ms  ·  ${D.en}`;
+    $("spdtxt").textContent = D.en; $("spdtxt2").textContent = D.ms;
+    rows.forEach((r, i) => r.setAttribute("fill", i === di ? "rgba(34,227,255,.16)" : "transparent"));
+    const speed = [120, 320, 700][di];
+    poles.forEach((p, i) => { const x = 1540 - ((((reduce ? 0 : t) * speed) + i * 130) % 720); p.setAttribute("x", x); });
+    $("train3").setAttribute("transform", `translate(${1020 + Math.sin(t * 8) * (di + 1) * 1.2} 0)`);
+  }
+  if (st.sc === 3) {
+    const k = reduce ? 0.5 : (t * 0.06) % 1;
+    const x = lerp(80, 520, k);
+    $("train4").setAttribute("transform", `translate(${x} ${200 + (x - 60) * 0.275 - 6})`);
+    const mode = st.line === "grid" ? "grid" : st.line === "res" ? "res" : seg === 2 ? "res" : "grid";
+    const active = seg >= 1 || st.line !== "auto";
+    fRegen.set(t, 0.18, active && mode === "grid", false); fBrake.set(t, 0.22, active && mode === "res", false);
+    $("brkr").setAttribute("fill", mode === "res" && active ? `rgba(255,77,94,${0.35 + 0.25 * Math.sin(t * 6)})` : "#2a1418");
+    lineTxt.textContent = !active ? "" : mode === "grid" ? "Line receptive → energy returns to the 25 kV catenary" : "Line non-receptive → chopper dumps energy in the resistor";
+    lineTxt.setAttribute("fill", mode === "grid" ? "#3ee08f" : "#ff8a95");
+    chalCards.forEach((c, i) => c.setAttribute("opacity", (i < 2 && seg >= 3) || (i === 2 && seg >= 4) ? 1 : 0.12));
+  }
+  if (st.sc === 4) {
+    sdgCards.forEach((c, i) => c.setAttribute("opacity", seg >= i + 1 ? 1 : 0.15));
+    $("banner").setAttribute("opacity", seg >= 4 ? 1 : 0);
+  }
+  requestAnimationFrame(frame);
+}
+syncBtns(); showScene(); requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
